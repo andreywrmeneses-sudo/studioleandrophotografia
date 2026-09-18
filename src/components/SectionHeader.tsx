@@ -2,7 +2,7 @@ import { Reveal } from "./Reveal";
 
 export function SectionHeader({
   index,
-  total = "05",
+  total = "06",
   eyebrow,
   title,
   text,

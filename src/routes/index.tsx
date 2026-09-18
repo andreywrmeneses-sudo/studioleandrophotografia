@@ -22,6 +22,7 @@ import {
   beyondPhotos,
   editorialPhoto,
   eventsPhotos,
+  showsPhotos,
   sportsPhotos,
   weddingHero,
 } from "@/data/photos";
@@ -307,10 +308,34 @@ function Index() {
 
         <Divider />
 
-        {/* 05 — Melhores fotos do mês */}
+        {/* 05 — Shows */}
+        <section id="shows" className="bg-midnight py-28 sm:py-36">
+          <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
+            <SectionHeader
+              index="05"
+              eyebrow="Shows e festas"
+              title="A energia do show, eternizada."
+              text="Luzes, música e emoção coletiva. Registramos os melhores momentos de shows e festas — a alegria do público, os encontros e a atmosfera que só quem estava lá viveu."
+              align="center"
+            />
+          </div>
+
+          <div className="mt-16 pl-4 sm:pl-8 lg:pl-[max(2rem,calc((100vw-1400px)/2+2rem))]">
+            <GalleryCarousel
+              photos={showsPhotos}
+              variant="wide"
+              autoplay
+              label="Galeria de fotografias de shows"
+            />
+          </div>
+        </section>
+
+        <Divider />
+
+        {/* 06 — Melhores fotos do mês */}
         <section className="mx-auto max-w-[1400px] px-4 py-28 sm:px-8 sm:py-36">
           <SectionHeader
-            index="05"
+            index="06"
             eyebrow="Curadoria"
             title="Melhores fotos do mês"
             text="Uma seleção editorial das imagens que mais se destacaram na última temporada de trabalhos."

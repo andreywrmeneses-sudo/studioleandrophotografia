@@ -7,6 +7,7 @@ const NAV = [
   { label: "Fotografia Esportiva", href: "#esportes" },
   { label: "Eventos", href: "#eventos" },
   { label: "Maratona", href: "#portfolio" },
+  { label: "Shows", href: "#shows" },
   { label: "Studio", href: "#studio" },
   { label: "Contato", href: "#contato" },
 ];

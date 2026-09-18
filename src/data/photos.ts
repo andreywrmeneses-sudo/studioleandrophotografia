@@ -16,6 +16,10 @@ import mar2 from "@/assets/maratona-2.webp";
 import mar3 from "@/assets/maratona-3.webp";
 import mar4 from "@/assets/maratona-4.webp";
 import mar5 from "@/assets/maratona-5.webp";
+import show1 from "@/assets/show-1.jpg";
+import show2 from "@/assets/show-2.jpg";
+import show3 from "@/assets/show-3.jpg";
+import show4 from "@/assets/show-4.jpg";
 import studio from "@/assets/studio.webp";
 
 /**
@@ -168,6 +172,44 @@ export const beyondPhotos: Photo[] = [
     alt: "Casal de corredores abraçados exibindo as medalhas após a prova",
     category: "Maratona",
     title: "Juntos na linha de chegada",
+    fit: "cover",
+  },
+];
+
+export const showsPhotos: Photo[] = [
+  {
+    id: "show-1",
+    src: show1,
+    alt: "Jovem posando com vestido marrom em frente à roda-gigante iluminada do show",
+    category: "Shows",
+    title: "Luzes da festa",
+    fit: "cover",
+    focus: "object-top",
+  },
+  {
+    id: "show-2",
+    src: show2,
+    alt: "Casal abraçado sorrindo com a roda-gigante ao fundo durante o show",
+    category: "Shows",
+    title: "Momento a dois",
+    fit: "cover",
+    focus: "object-[50%_18%]",
+  },
+  {
+    id: "show-3",
+    src: show3,
+    alt: "Casal se abraçando e sorrindo com as luzes do parque ao fundo",
+    category: "Shows",
+    title: "Cumplicidade",
+    fit: "cover",
+    focus: "object-top",
+  },
+  {
+    id: "show-4",
+    src: show4,
+    alt: "Grupo de amigos reunido e sorrindo durante o show",
+    category: "Shows",
+    title: "Entre amigos",
     fit: "cover",
   },
 ];
