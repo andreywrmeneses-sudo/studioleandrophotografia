@@ -7,7 +7,7 @@ import {
   sportsPhotos,
   type Photo,
 } from "@/data/photos";
-import { photoUrl, SECTIONS, type PhotoRow, type Section } from "@/lib/supabase";
+import { photoUrl, SECTIONS, type PhotoRow, type Section } from "@/lib/photo-model";
 
 export type SitePhotos = Record<Section, Photo[]>;
 

@@ -39,7 +39,6 @@ import {
   type Section,
 } from "@/lib/supabase";
 import { formatBytes, toWebp } from "@/lib/image-convert";
-import { adminLogin } from "@/lib/admin-auth";
 
 function niceTitle(filename: string) {
   return filename
@@ -62,7 +61,12 @@ function LoginForm() {
     setBusy(true);
     setError(null);
     try {
-      const res = await adminLogin({ data: { password } });
+      const res = (await fetch("/api/admin-login", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ password }),
+      }).then((r) => r.json())) as
+        { ok: true; access_token: string; refresh_token: string } | { ok: false; error: string };
       if (!res.ok) {
         setError(res.error);
       } else {

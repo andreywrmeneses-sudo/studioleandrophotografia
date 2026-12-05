@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import type { Photo } from "@/data/photos";
 
+/**
+ * Janela de zoom das fotos. Não usa createPortal de propósito: importar `react-dom` direto no
+ * código do site faz o empacotador de produção dividir o servidor em arquivos que se importam em
+ * ciclo ("__exportAll is not a function"). É `fixed` e fica fora de elementos com transformação.
+ */
 export function Lightbox({
   photos,
   index,
@@ -51,7 +55,7 @@ export function Lightbox({
   const photo = photos[index];
   if (!photo) return null;
 
-  return createPortal(
+  return (
     <div
       role="dialog"
       aria-modal="true"
@@ -150,7 +154,6 @@ export function Lightbox({
           </button>
         ))}
       </div>
-    </div>,
-    document.body,
+    </div>
   );
 }
