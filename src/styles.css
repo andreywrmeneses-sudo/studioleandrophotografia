@@ -313,6 +313,38 @@ html.theme-fading *::after {
 /* ---------- Botões ---------- */
 
 @layer components {
+  /*
+   * Pílula de vidro (glassmorphism): fundo translúcido com desfoque, brilho fino na borda
+   * e sombra suave. Segue a cor de texto do tema (--color-ivory), então funciona sobre
+   * foto escura (branco translúcido) e sobre o creme do tema diurno (marrom translúcido).
+   */
+  .glass-pill {
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--color-ivory) 16%, transparent),
+      color-mix(in oklab, var(--color-ivory) 5%, transparent)
+    );
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+    border: 1px solid color-mix(in oklab, var(--color-ivory) 24%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, white 38%, transparent),
+      inset 0 -1px 0 color-mix(in oklab, var(--color-ivory) 6%, transparent),
+      0 10px 28px -12px color-mix(in oklab, black 55%, transparent);
+    transition:
+      background 0.5s var(--ease-out-expo),
+      border-color 0.5s var(--ease-out-expo),
+      box-shadow 0.5s var(--ease-out-expo),
+      transform 0.5s var(--ease-out-expo);
+  }
+  a.glass-pill:hover {
+    border-color: color-mix(in oklab, var(--color-signature) 55%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, white 45%, transparent),
+      0 12px 32px -10px color-mix(in oklab, var(--color-signature) 45%, transparent);
+    transform: translateY(-1px);
+  }
+
   .btn {
     position: relative;
     isolation: isolate;

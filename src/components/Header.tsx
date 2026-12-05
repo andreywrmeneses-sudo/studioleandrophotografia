@@ -110,7 +110,7 @@ export function Header() {
             <a
               href="#inicio"
               onClick={() => setOpen(false)}
-              className="relative z-10 shrink-0"
+              className="glass-pill relative z-10 inline-flex shrink-0 items-center rounded-full px-5 py-1.5 sm:px-6"
               aria-label="Studio Leandro Photografia — ir para o início"
             >
               <Logo

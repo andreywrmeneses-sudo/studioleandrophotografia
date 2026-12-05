@@ -14,16 +14,21 @@ import {
   SortableContext,
   arrayMove,
   rectSortingStrategy,
+  verticalListSortingStrategy,
   sortableKeyboardCoordinates,
   useSortable,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import {
   ArrowDown,
+  ArrowDownToLine,
   ArrowUp,
+  ArrowUpToLine,
+  Check,
   GripVertical,
   ImagePlus,
   Loader2,
+  ListOrdered,
   LogOut,
   RefreshCw,
   Star,
@@ -391,6 +396,119 @@ function PhotoCard({
 
 /* ------------------------------------------------------------------ */
 
+/**
+ * Linha do modo "Ordenar": pensada para o toque. Várias fotos por tela, alça grande para
+ * arrastar (só a alça captura o dedo, então a página rola normalmente) e botões grandes.
+ */
+function ReorderRow({
+  photo,
+  index,
+  total,
+  busy,
+  onMoveTo,
+}: {
+  photo: PhotoRow;
+  index: number;
+  total: number;
+  busy: boolean;
+  onMoveTo: (target: number) => void;
+}) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    setActivatorNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: photo.id });
+
+  const btn =
+    "grid h-12 flex-1 place-items-center border border-ivory/15 text-ivory transition-colors hover:border-signature hover:text-signature active:bg-signature active:text-on-signature disabled:cursor-not-allowed disabled:opacity-30";
+
+  return (
+    <li
+      ref={setNodeRef}
+      style={{ transform: CSS.Transform.toString(transform), transition }}
+      className={`border bg-ink-2 p-3 ${
+        isDragging
+          ? "relative z-20 border-signature shadow-[0_24px_50px_-18px_rgba(0,0,0,.85)]"
+          : "border-ivory/10"
+      }`}
+    >
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          ref={setActivatorNodeRef}
+          {...attributes}
+          {...listeners}
+          aria-label={`Segurar e arrastar para mudar a ordem: ${photo.title || "foto"}`}
+          className="grid h-14 w-12 shrink-0 cursor-grab touch-none place-items-center border border-ivory/20 text-signature active:cursor-grabbing active:bg-signature/15"
+        >
+          <GripVertical className="h-6 w-6" />
+        </button>
+        <img
+          src={photoUrl(photo.path)}
+          alt=""
+          draggable={false}
+          className="pointer-events-none h-14 w-11 shrink-0 object-cover"
+          style={{ objectPosition: photo.focus ?? "50% 50%" }}
+        />
+        <div className="min-w-0 flex-1">
+          <span className="eyebrow block !text-[10px] !text-signature">
+            {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+          </span>
+          <span className="mt-0.5 block truncate text-sm text-ivory">
+            {photo.title || "Sem título"}
+          </span>
+        </div>
+      </div>
+      <div className="mt-3 flex gap-2">
+        <button
+          type="button"
+          className={btn}
+          disabled={busy || index === 0}
+          onClick={() => onMoveTo(0)}
+          aria-label="Mover para o início"
+          title="Para o início"
+        >
+          <ArrowUpToLine className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          className={btn}
+          disabled={busy || index === 0}
+          onClick={() => onMoveTo(index - 1)}
+          aria-label="Subir uma posição"
+          title="Subir"
+        >
+          <ArrowUp className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          className={btn}
+          disabled={busy || index === total - 1}
+          onClick={() => onMoveTo(index + 1)}
+          aria-label="Descer uma posição"
+          title="Descer"
+        >
+          <ArrowDown className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          className={btn}
+          disabled={busy || index === total - 1}
+          onClick={() => onMoveTo(total - 1)}
+          aria-label="Mover para o fim"
+          title="Para o fim"
+        >
+          <ArrowDownToLine className="h-5 w-5" />
+        </button>
+      </div>
+    </li>
+  );
+}
+
 function Dashboard({ session }: { session: Session }) {
   const sb = getSupabase();
   const [section, setSection] = useState<Section>("esportes");
@@ -400,12 +518,18 @@ function Dashboard({ session }: { session: Session }) {
   const [progress, setProgress] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [drag, setDrag] = useState(false);
+  const [ordering, setOrdering] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Mouse: clicar e arrastar. Toque: segurar ~0,25 s e arrastar (rolar a página continua normal).
-  const sensors = useSensors(
+  // Cartões grandes: só mouse e teclado (no celular o dedo disputa com a rolagem; lá se usa "Ordenar").
+  const cardSensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 8 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
+  // Modo Ordenar: a alça captura o toque na hora (sem esperar), mouse e teclado também.
+  const listSensors = useSensors(
+    useSensor(MouseSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(TouchSensor, { activationConstraint: { distance: 4 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
 
@@ -518,6 +642,11 @@ function Dashboard({ session }: { session: Session }) {
   const move = (index: number, dir: -1 | 1) => {
     if (!photos[index + dir]) return;
     reorder(arrayMove(photos, index, index + dir));
+  };
+
+  const moveTo = (from: number, to: number) => {
+    if (from === to || to < 0 || to >= photos.length) return;
+    reorder(arrayMove(photos, from, to));
   };
 
   const onDragEnd = (e: DragEndEvent) => {
@@ -696,14 +825,64 @@ function Dashboard({ session }: { session: Session }) {
 
       {/* Lista */}
       <div className="mt-10">
-        <p className="eyebrow">
-          {loading ? "Carregando…" : `${photos.length} foto(s) em ${current.label}`}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <p className="eyebrow">
+            {loading ? "Carregando…" : `${photos.length} foto(s) em ${current.label}`}
+          </p>
+          {photos.length > 1 && (
+            <button
+              type="button"
+              onClick={() => setOrdering((v) => !v)}
+              aria-pressed={ordering}
+              className={`btn btn-sm w-full sm:w-auto ${ordering ? "btn-primary" : "btn-outline"}`}
+            >
+              {ordering ? <Check className="h-4 w-4" /> : <ListOrdered className="h-4 w-4" />}
+              {ordering ? "Concluir ordenação" : "Ordenar fotos"}
+            </button>
+          )}
+        </div>
         {!loading && photos.length === 0 ? (
           <p className="mt-6 text-stone">Nenhuma foto nesta seção ainda. Envie a primeira acima.</p>
+        ) : ordering ? (
+          <div className="mt-6">
+            <p className="border-l-2 border-signature bg-signature/10 px-4 py-3 text-sm text-ivory">
+              Segure a alça <GripVertical className="inline h-4 w-4 text-signature" /> e arraste, ou
+              use as setas. A ordem é salva na hora. Toque em <strong>Concluir ordenação</strong>{" "}
+              quando terminar.
+            </p>
+            <DndContext
+              sensors={listSensors}
+              collisionDetection={closestCenter}
+              onDragEnd={onDragEnd}
+              accessibility={{
+                screenReaderInstructions: {
+                  draggable:
+                    "Para mudar a ordem, aperte espaço, use as setas e aperte espaço de novo para soltar.",
+                },
+              }}
+            >
+              <SortableContext
+                items={photos.map((p) => p.id)}
+                strategy={verticalListSortingStrategy}
+              >
+                <ul className="mt-4 space-y-3">
+                  {photos.map((p, i) => (
+                    <ReorderRow
+                      key={p.id}
+                      photo={p}
+                      index={i}
+                      total={photos.length}
+                      busy={busy}
+                      onMoveTo={(to) => moveTo(i, to)}
+                    />
+                  ))}
+                </ul>
+              </SortableContext>
+            </DndContext>
+          </div>
         ) : (
           <DndContext
-            sensors={sensors}
+            sensors={cardSensors}
             collisionDetection={closestCenter}
             onDragEnd={onDragEnd}
             accessibility={{
