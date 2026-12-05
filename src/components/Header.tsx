@@ -57,9 +57,11 @@ export function Header() {
   return (
     <>
       <header
+        // No topo, o menu fica sobre a foto escura da abertura: usa sempre as cores noturnas
+        // (senão, no tema diurno, o texto escuro some). Ao rolar, volta às cores do tema.
         className={`fixed inset-x-0 top-0 z-70 transition-transform duration-700 ease-[var(--ease-out-expo)] ${
           hidden && !open ? "-translate-y-full" : "translate-y-0"
-        }`}
+        } ${!scrolled && !open ? "theme-stage" : ""}`}
       >
         {/* Barra de contato */}
         <div
