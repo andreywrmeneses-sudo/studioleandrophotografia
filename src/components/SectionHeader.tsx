@@ -1,44 +1,53 @@
-import { Reveal } from "./Reveal";
+import { Reveal, SplitText } from "./Reveal";
 
 export function SectionHeader({
   index,
-  total = "06",
   eyebrow,
   title,
+  accent,
   text,
   align = "left",
+  className = "",
 }: {
   index?: string;
-  total?: string;
   eyebrow?: string;
   title: string;
+  /** trecho final do título, na fonte script ciano */
+  accent?: string;
   text?: string;
   align?: "left" | "center";
+  className?: string;
 }) {
+  const center = align === "center";
+
   return (
-    <Reveal className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      <div
-        className={`flex items-center gap-4 ${align === "center" ? "justify-center" : ""}`}
-      >
-        {index && (
-          <span className="eyebrow text-primary">
-            {index} / {total}
-          </span>
-        )}
-        {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-      </div>
-      <h2 className="text-display mt-5 text-4xl font-bold text-foreground sm:text-5xl lg:text-6xl">
-        {title}
-      </h2>
-      {text && (
-        <p
-          className={`mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg ${
-            align === "center" ? "mx-auto text-center" : ""
-          }`}
+    <div className={`${center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"} ${className}`}>
+      {(index || eyebrow) && (
+        <Reveal
+          variant="fade"
+          className={`flex items-center gap-4 ${center ? "justify-center" : ""}`}
         >
-          {text}
-        </p>
+          {index && <span className="eyebrow text-brand">{index}</span>}
+          <span className="h-px w-10 bg-current opacity-30" aria-hidden />
+          {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+        </Reveal>
       )}
-    </Reveal>
+      <SplitText
+        text={title}
+        accent={accent}
+        className="text-display mt-6 text-[clamp(2.5rem,5.4vw,4.75rem)] text-foreground"
+      />
+      {text && (
+        <Reveal delay={200}>
+          <p
+            className={`mt-7 max-w-2xl text-[1.02rem] leading-relaxed text-muted-foreground sm:text-lg ${
+              center ? "mx-auto" : ""
+            }`}
+          >
+            {text}
+          </p>
+        </Reveal>
+      )}
+    </div>
   );
 }

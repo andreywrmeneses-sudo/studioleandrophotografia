@@ -1,126 +1,249 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import logo from "@/assets/logo.webp";
-
-const NAV = [
-  { label: "Início", href: "#inicio" },
-  { label: "Fotografia Esportiva", href: "#esportes" },
-  { label: "Eventos", href: "#eventos" },
-  { label: "Maratona", href: "#portfolio" },
-  { label: "Shows", href: "#shows" },
-  { label: "Studio", href: "#studio" },
-  { label: "Contato", href: "#contato" },
-];
+import { ArrowUpRight, Instagram, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
+import { CONTACT } from "@/data/photos";
+import { NAV } from "@/data/nav";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("#inicio");
 
+  // Some ao rolar para baixo, volta ao rolar para cima
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 520);
+        last = y;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Destaca a seção visível no menu
+  useEffect(() => {
+    const sections = NAV.map((n) => document.querySelector(n.href)).filter(
+      (el): el is Element => !!el,
+    );
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(`#${e.target.id}`);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
+
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-70 transition-all duration-500 ${
-        scrolled ? "py-3" : "py-5"
-      }`}
-    >
-      <div className="relative mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-8">
-        <a
-          href="#inicio"
-          className="group flex min-w-0 shrink-0 items-center rounded-full bg-black/55 px-4 py-1.5 backdrop-blur-md backdrop-saturate-150"
-          aria-label="Studio Leandro Photografia — ir para o início"
-        >
-          <img
-            src={logo}
-            alt="Studio Leandro Photografia"
-            className={`w-auto transition-all duration-500 ${scrolled ? "h-7 sm:h-8" : "h-8 sm:h-11"}`}
-          />
-        </a>
-
-        <nav
-          className={`pointer-events-auto absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/8 bg-black/55 px-2 py-1.5 backdrop-blur-md backdrop-saturate-150 lg:flex ${
-            scrolled ? "shadow-lg" : ""
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-70 transition-transform duration-700 ease-[var(--ease-out-expo)] ${
+          hidden && !open ? "-translate-y-full" : "translate-y-0"
+        }`}
+      >
+        {/* Barra de contato */}
+        <div
+          className={`hidden overflow-hidden border-b border-ivory/8 bg-ink/80 backdrop-blur-md transition-[max-height,opacity] duration-500 lg:block ${
+            scrolled ? "max-h-0 opacity-0" : "max-h-12 opacity-100"
           }`}
-          aria-label="Navegação principal"
         >
-            {NAV.map((item) => (
+          <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-8 py-2.5 text-[11px] tracking-[0.08em] text-stone">
+            <span className="flex items-center gap-2">
+              <MapPin className="h-3.5 w-3.5 text-signature" />
+              São Luís · Maranhão
+            </span>
+            <span className="eyebrow !text-[10px] text-stone/90">
+              Capturando momentos <span className="mx-2 text-signature">✦</span> contando histórias
+            </span>
+            <span className="flex items-center gap-6">
               <a
-                key={item.href}
-                href={item.href}
-                className="rounded-full px-4 py-2 text-[13px] text-foreground/75 transition-colors duration-300 hover:bg-white/8 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                href={`https://wa.me/${CONTACT.whatsappDigits}`}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="flex items-center gap-2 transition-colors hover:text-signature"
               >
-                {item.label}
+                <MessageCircle className="h-3.5 w-3.5 text-signature" />
+                {CONTACT.whatsappLabel}
               </a>
-            ))}
-        </nav>
+              <a
+                href={`mailto:${CONTACT.email}`}
+                className="flex items-center gap-2 transition-colors hover:text-signature"
+              >
+                <Mail className="h-3.5 w-3.5 text-signature" />
+                {CONTACT.email.toLowerCase()}
+              </a>
+            </span>
+          </div>
+        </div>
 
-        <div className="flex items-center justify-end gap-3">
-          <a
-            href="#contato"
-            className="hidden rounded-full border border-white/8 bg-black/55 px-5 py-2.5 text-[13px] text-foreground backdrop-blur-md backdrop-saturate-150 transition-colors duration-300 hover:border-highlight/50 hover:text-highlight lg:block"
+        {/* Barra principal */}
+        <div
+          className={`transition-[background,border-color,padding] duration-500 ${
+            scrolled || open
+              ? "border-b border-ivory/8 bg-ink/88 py-3 backdrop-blur-xl backdrop-saturate-150"
+              : "border-b border-transparent py-5"
+          }`}
+        >
+          <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8">
+            <a
+              href="#inicio"
+              onClick={() => setOpen(false)}
+              className="relative z-10 shrink-0"
+              aria-label="Studio Leandro Photografia — ir para o início"
+            >
+              <Logo
+                className={`transition-all duration-500 ${scrolled ? "h-10" : "h-12 sm:h-14"}`}
+              />
+            </a>
+
+            <nav aria-label="Navegação principal" className="hidden items-center gap-1 xl:flex">
+              {NAV.map((item) => {
+                const isActive = active === item.href;
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    aria-current={isActive ? "true" : undefined}
+                    className={`group relative px-3.5 py-2 text-[11px] font-semibold tracking-[0.2em] uppercase transition-colors duration-300 ${
+                      isActive ? "text-ivory" : "text-ivory/60 hover:text-ivory"
+                    }`}
+                  >
+                    {item.label}
+                    <span
+                      className={`absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-signature transition-transform duration-500 ease-[var(--ease-out-expo)] ${
+                        isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                      }`}
+                      aria-hidden
+                    />
+                  </a>
+                );
+              })}
+            </nav>
+
+            <div className="relative z-10 flex items-center gap-3">
+              <ThemeToggle />
+              <a href="#contato" className="btn btn-primary btn-sm hidden sm:inline-flex">
+                Solicitar orçamento
+              </a>
+              <button
+                type="button"
+                onClick={() => setOpen((v) => !v)}
+                aria-label={open ? "Fechar menu" : "Abrir menu"}
+                aria-expanded={open}
+                aria-controls="menu-mobile"
+                className="group grid h-12 w-12 place-items-center rounded-full border border-ivory/15 text-ivory transition-colors hover:border-signature xl:hidden"
+              >
+                <span className="relative block h-3 w-5" aria-hidden>
+                  <span
+                    className={`absolute left-0 h-px w-5 bg-current transition-all duration-500 ${
+                      open ? "top-1.5 rotate-45" : "top-0"
+                    }`}
+                  />
+                  <span
+                    className={`absolute left-0 h-px bg-current transition-all duration-500 ${
+                      open ? "top-1.5 w-5 -rotate-45" : "top-3 w-3.5 group-hover:w-5"
+                    }`}
+                  />
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Menu mobile em tela cheia */}
+      <div
+        id="menu-mobile"
+        className={`fixed inset-0 z-[65] bg-ink transition-[clip-path] duration-[900ms] ease-[var(--ease-in-out-quart)] xl:hidden ${
+          open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"
+        }`}
+        aria-hidden={!open}
+      >
+        <div className="grain flex h-full flex-col justify-between overflow-y-auto px-6 pt-28 pb-10 sm:px-10">
+          <nav aria-label="Navegação mobile">
+            <ul>
+              {NAV.map((item, i) => (
+                <li key={item.href} className="overflow-hidden border-b border-ivory/8">
+                  <a
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    tabIndex={open ? 0 : -1}
+                    className="group flex items-baseline gap-5 py-4 transition-transform duration-700 ease-[var(--ease-out-expo)]"
+                    style={{
+                      transform: open ? "translateY(0)" : "translateY(110%)",
+                      transitionDelay: open ? `${180 + i * 60}ms` : "0ms",
+                    }}
+                  >
+                    <span className="eyebrow !text-signature">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-display text-[2.4rem] text-ivory transition-colors group-hover:text-signature sm:text-5xl">
+                      {item.label}
+                    </span>
+                    <ArrowUpRight className="ml-auto h-5 w-5 self-center text-stone transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-signature" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div
+            className="mt-10 flex flex-col gap-5 transition-opacity duration-700"
+            style={{ opacity: open ? 1 : 0, transitionDelay: open ? "650ms" : "0ms" }}
           >
-            Solicitar orçamento
-          </a>
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Fechar menu" : "Abrir menu"}
-            aria-expanded={open}
-            className="glass glass-hover grid h-11 w-11 shrink-0 place-items-center rounded-full text-foreground lg:hidden"
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+            <a
+              href="#contato"
+              onClick={() => setOpen(false)}
+              tabIndex={open ? 0 : -1}
+              className="btn btn-primary w-full"
+            >
+              Solicitar orçamento
+            </a>
+            <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-stone">
+              <a
+                href={CONTACT.instagram}
+                target="_blank"
+                rel="noreferrer noopener"
+                tabIndex={open ? 0 : -1}
+                className="flex items-center gap-2 hover:text-signature"
+              >
+                <Instagram className="h-4 w-4 text-signature" />
+                {CONTACT.instagramLabel}
+              </a>
+              <a
+                href={`https://wa.me/${CONTACT.whatsappDigits}`}
+                target="_blank"
+                rel="noreferrer noopener"
+                tabIndex={open ? 0 : -1}
+                className="flex items-center gap-2 hover:text-signature"
+              >
+                <MessageCircle className="h-4 w-4 text-signature" />
+                {CONTACT.whatsappLabel}
+              </a>
+            </div>
+          </div>
         </div>
       </div>
-
-      <div
-        className={`fixed inset-0 top-0 z-[-1] lg:hidden ${open ? "pointer-events-auto" : "pointer-events-none"}`}
-      >
-        <div
-          className={`absolute inset-0 bg-graphite/70 backdrop-blur-md transition-opacity duration-500 ${
-            open ? "opacity-100" : "opacity-0"
-          }`}
-          onClick={() => setOpen(false)}
-        />
-        <nav
-          aria-label="Navegação mobile"
-          className={`glass absolute inset-x-3 top-20 rounded-3xl p-4 transition-all duration-500 ${
-            open ? "translate-y-0 opacity-100" : "-translate-y-4 opacity-0"
-          }`}
-        >
-          {NAV.map((item, i) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="text-display flex items-center gap-3 border-b border-white/8 px-3 py-4 text-lg text-foreground last:border-0"
-              style={{ transitionDelay: `${i * 40}ms` }}
-            >
-              <span className="eyebrow text-primary">{String(i + 1).padStart(2, "0")}</span>
-              {item.label}
-            </a>
-          ))}
-          <a
-            href="#contato"
-            onClick={() => setOpen(false)}
-            className="mt-3 block rounded-full bg-highlight px-5 py-3 text-center text-sm font-semibold text-highlight-foreground"
-          >
-            Solicitar orçamento
-          </a>
-        </nav>
-      </div>
-    </header>
+    </>
   );
 }

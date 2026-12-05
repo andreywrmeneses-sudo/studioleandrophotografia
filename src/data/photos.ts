@@ -36,13 +36,13 @@ export type Photo = {
   description?: string;
   caption?: string;
   featured?: boolean;
-  /** "cover" preenche a caixa focando no centro; padrão mostra a foto inteira */
-  fit?: "cover" | "contain";
-  /** ponto de foco quando fit = "cover" (ex.: "object-top") */
+  /** ponto de foco do enquadramento, no formato do CSS object-position (ex.: "50% 20%") */
   focus?: string;
 };
 
 export const heroPhoto = hero;
+/** Foto atmosférica do estádio — usada no banner de chamada */
+export const stadiumPhoto = hero;
 export const studioPhoto = studio;
 export const editorialPhoto = heroic;
 export const weddingHero = wed1hd;
@@ -98,7 +98,6 @@ export const eventsPhotos: Photo[] = [
     category: "Eventos",
     title: "O primeiro abraço",
     caption: "O primeiro abraço.",
-    fit: "cover",
   },
   {
     id: "evt-2",
@@ -107,7 +106,6 @@ export const eventsPhotos: Photo[] = [
     category: "Eventos",
     title: "Alegria",
     caption: "Celebração.",
-    fit: "cover",
   },
   {
     id: "evt-3",
@@ -132,8 +130,7 @@ export const eventsPhotos: Photo[] = [
     category: "Eventos",
     title: "Família",
     caption: "Conexão.",
-    fit: "cover",
-    focus: "object-[50%_18%]",
+    focus: "50% 18%",
   },
 ];
 
@@ -172,7 +169,6 @@ export const beyondPhotos: Photo[] = [
     alt: "Casal de corredores abraçados exibindo as medalhas após a prova",
     category: "Maratona",
     title: "Juntos na linha de chegada",
-    fit: "cover",
   },
 ];
 
@@ -183,8 +179,7 @@ export const showsPhotos: Photo[] = [
     alt: "Jovem posando com vestido marrom em frente à roda-gigante iluminada do show",
     category: "Shows",
     title: "Luzes da festa",
-    fit: "cover",
-    focus: "object-top",
+    focus: "50% 0%",
   },
   {
     id: "show-2",
@@ -192,8 +187,7 @@ export const showsPhotos: Photo[] = [
     alt: "Casal abraçado sorrindo com a roda-gigante ao fundo durante o show",
     category: "Shows",
     title: "Momento a dois",
-    fit: "cover",
-    focus: "object-[50%_18%]",
+    focus: "50% 18%",
   },
   {
     id: "show-3",
@@ -201,8 +195,7 @@ export const showsPhotos: Photo[] = [
     alt: "Casal se abraçando e sorrindo com as luzes do parque ao fundo",
     category: "Shows",
     title: "Cumplicidade",
-    fit: "cover",
-    focus: "object-top",
+    focus: "50% 0%",
   },
   {
     id: "show-4",
@@ -210,7 +203,49 @@ export const showsPhotos: Photo[] = [
     alt: "Grupo de amigos reunido e sorrindo durante o show",
     category: "Shows",
     title: "Entre amigos",
-    fit: "cover",
+    focus: "50% 20%",
+  },
+];
+
+/** Pilha de fotos que se alternam na abertura do site */
+export const heroSlides: Photo[] = [
+  {
+    id: "hero-1",
+    src: run2,
+    alt: "Corredor sorrindo com os braços erguidos durante a Corrida Corre Raposa",
+    category: "Esportes",
+    title: "A alegria da chegada",
+    focus: "50% 30%",
+  },
+  {
+    id: "hero-2",
+    src: wed4,
+    alt: "Noiva chegando com o buquê em luz natural",
+    category: "Casamentos",
+    title: "A chegada",
+    focus: "50% 0%",
+  },
+  {
+    id: "hero-3",
+    src: mar5,
+    alt: "Corredora comemorando com a medalha sob os jatos d'água na chegada",
+    category: "Maratonas",
+    title: "A linha de chegada",
+  },
+  {
+    id: "hero-4",
+    src: show3,
+    alt: "Casal se abraçando e sorrindo com as luzes do parque ao fundo",
+    category: "Shows",
+    title: "Cumplicidade",
+    focus: "50% 0%",
+  },
+  {
+    id: "hero-5",
+    src: heroic,
+    alt: "Bombeira militar sendo resfriada com água após uma prova de resistência",
+    category: "Coragem",
+    title: "Atos de humanidade",
   },
 ];
 
@@ -229,7 +264,7 @@ export const bestOfMonthPhotos: Photo[] = [
   pick(beyondPhotos, 1, "mes-6"),
   pick(sportsPhotos, 4, "mes-7"),
   pick(eventsPhotos, 4, "mes-8"),
-  { ...pick(beyondPhotos, 3, "mes-9", true), fit: "cover", focus: "object-[50%_18%]" },
+  { ...pick(beyondPhotos, 3, "mes-9", true), focus: "50% 18%" },
 ];
 
 export const CONTACT = {
@@ -238,6 +273,5 @@ export const CONTACT = {
   email: "Studioleandrophotografia@gmail.com",
   instagram: "https://www.instagram.com/lleandrofotos/",
   instagramLabel: "@lleandrofotos",
-  address:
-    "Avenida dos Franceses, Bairro Santo Antônio, Nº 4, CEP: 65036284, São Luís, Maranhão",
+  address: "Avenida dos Franceses, Bairro Santo Antônio, Nº 4, CEP: 65036284, São Luís, Maranhão",
 };

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { createPortal } from "react-dom";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import type { Photo } from "@/data/photos";
 
 export function Lightbox({
@@ -15,6 +16,7 @@ export function Lightbox({
 }) {
   const open = index !== null;
   const touchX = useRef<number | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
@@ -38,6 +40,7 @@ export function Lightbox({
     window.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
@@ -48,12 +51,13 @@ export function Lightbox({
   const photo = photos[index];
   if (!photo) return null;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={photo.title ?? photo.alt}
-      className="fixed inset-0 z-100 flex items-center justify-center bg-graphite/95 p-4 backdrop-blur-xl"
+      className="theme-ink fixed inset-0 z-[120] flex flex-col bg-ink/97 backdrop-blur-xl"
+      style={{ animation: "blur-in .4s ease both" }}
       onClick={onClose}
       onTouchStart={(e) => (touchX.current = e.touches[0]?.clientX ?? null)}
       onTouchEnd={(e) => {
@@ -63,56 +67,90 @@ export function Lightbox({
         touchX.current = null;
       }}
     >
-      <button
-        type="button"
-        aria-label="Fechar"
-        onClick={onClose}
-        className="glass glass-hover absolute top-5 right-5 z-10 grid h-11 w-11 place-items-center rounded-full text-foreground"
-      >
-        <X className="h-5 w-5" />
-      </button>
+      <div className="flex items-center justify-between px-5 py-5 sm:px-8">
+        <span className="text-display text-lg text-stone tabular-nums">
+          <span className="text-ivory">{String(index + 1).padStart(2, "0")}</span>
+          <span className="mx-1.5 opacity-50">/</span>
+          {String(photos.length).padStart(2, "0")}
+        </span>
+        <button
+          ref={closeRef}
+          type="button"
+          aria-label="Fechar"
+          onClick={onClose}
+          className="arrow-btn"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
 
-      <button
-        type="button"
-        aria-label="Foto anterior"
-        onClick={(e) => {
-          e.stopPropagation();
-          prev();
-        }}
-        className="glass glass-hover absolute left-3 z-10 grid h-11 w-11 place-items-center rounded-full text-foreground sm:left-8"
-      >
-        <ChevronLeft className="h-5 w-5" />
-      </button>
-      <button
-        type="button"
-        aria-label="Próxima foto"
-        onClick={(e) => {
-          e.stopPropagation();
-          next();
-        }}
-        className="glass glass-hover absolute right-3 z-10 grid h-11 w-11 place-items-center rounded-full text-foreground sm:right-8"
-      >
-        <ChevronRight className="h-5 w-5" />
-      </button>
+      <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 sm:px-24">
+        <button
+          type="button"
+          aria-label="Foto anterior"
+          onClick={(e) => {
+            e.stopPropagation();
+            prev();
+          }}
+          className="arrow-btn absolute left-4 z-10 hidden sm:grid sm:left-8"
+        >
+          <ArrowLeft className="h-4 w-4" />
+        </button>
 
-      <figure
-        className="max-h-[88vh] w-full max-w-5xl"
+        <figure
+          key={photo.id}
+          className="flex h-full max-h-full flex-col items-center justify-center"
+          onClick={(e) => e.stopPropagation()}
+          style={{ animation: "blur-in .55s cubic-bezier(.16,1,.3,1) both" }}
+        >
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            className="max-h-[calc(100svh-15rem)] w-auto max-w-full rounded-[3px] object-contain shadow-[0_40px_120px_-30px_var(--shadow-strong)]"
+          />
+          <figcaption className="mt-5 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1 text-center">
+            <span className="eyebrow !text-signature">{photo.category}</span>
+            <span className="text-display text-xl text-ivory italic">
+              {photo.title ?? photo.alt}
+            </span>
+          </figcaption>
+        </figure>
+
+        <button
+          type="button"
+          aria-label="Próxima foto"
+          onClick={(e) => {
+            e.stopPropagation();
+            next();
+          }}
+          className="arrow-btn absolute right-4 z-10 hidden sm:grid sm:right-8"
+        >
+          <ArrowRight className="h-4 w-4" />
+        </button>
+      </div>
+
+      <div
+        className="flex justify-center gap-2 overflow-x-auto px-5 py-5 [scrollbar-width:none]"
         onClick={(e) => e.stopPropagation()}
-        style={{ animation: "blur-in .3s ease both" }}
       >
-        <img
-          src={photo.src}
-          alt={photo.alt}
-          className="mx-auto max-h-[78vh] w-auto rounded-xl object-contain"
-        />
-        <figcaption className="mt-4 flex flex-wrap items-center justify-center gap-3 text-center">
-          <span className="eyebrow text-primary">{photo.category}</span>
-          <span className="text-sm text-muted-foreground">{photo.title ?? photo.alt}</span>
-          <span className="text-xs text-muted-foreground">
-            {index + 1} / {photos.length}
-          </span>
-        </figcaption>
-      </figure>
-    </div>
+        {photos.map((p, i) => (
+          <button
+            key={p.id}
+            type="button"
+            aria-label={`Ver fotografia ${i + 1}`}
+            aria-current={i === index}
+            onClick={() => onIndexChange(i)}
+            className={`h-14 w-11 shrink-0 overflow-hidden rounded-[2px] transition-all duration-500 ${
+              i === index
+                ? "opacity-100 ring-1 ring-signature ring-offset-2 ring-offset-ink"
+                : "opacity-35 hover:opacity-80"
+            }`}
+          >
+            <img src={p.src} alt="" className="h-full w-full object-cover" loading="lazy" />
+          </button>
+        ))}
+      </div>
+    </div>,
+    document.body,
   );
 }
