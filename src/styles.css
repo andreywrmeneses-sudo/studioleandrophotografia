@@ -253,6 +253,13 @@ html.theme-fading *::after {
     scroll-padding-top: 5rem;
   }
 
+  /* No computador o site abre na proporção de 90% (como o zoom 90% do Chrome); celular e tablet ficam em 100% */
+  @media (min-width: 1024px) {
+    html {
+      zoom: 0.9;
+    }
+  }
+
   body {
     background-color: var(--color-ink);
     color: var(--color-foreground);
