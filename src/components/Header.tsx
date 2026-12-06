@@ -150,7 +150,7 @@ export function Header() {
                 aria-label={open ? "Fechar menu" : "Abrir menu"}
                 aria-expanded={open}
                 aria-controls="menu-mobile"
-                className="group grid h-12 w-12 place-items-center rounded-full border border-ivory/15 text-ivory transition-colors hover:border-signature xl:hidden"
+                className="group grid h-12 w-12 place-items-center rounded-full border border-ivory/15 text-ivory transition-colors hover:border-signature"
               >
                 <span className="relative block h-3 w-5" aria-hidden>
                   <span
@@ -173,7 +173,7 @@ export function Header() {
       {/* Menu mobile em tela cheia */}
       <div
         id="menu-mobile"
-        className={`fixed inset-0 z-[65] bg-ink transition-[clip-path] duration-[900ms] ease-[var(--ease-in-out-quart)] xl:hidden ${
+        className={`fixed inset-0 z-[65] bg-ink transition-[clip-path] duration-[900ms] ease-[var(--ease-in-out-quart)] ${
           open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"
         }`}
         aria-hidden={!open}
