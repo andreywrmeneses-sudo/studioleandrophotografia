@@ -120,8 +120,9 @@ export function SplitText({
         </span>
       ))}
       {/* a palavra em script também quebra de linha, uma palavra por vez (senão estoura no celular) */}
-      {accent &&
-        accent
+      {accent && (
+        <span className="mt-1 block">
+          {accent
           .split(" ")
           .filter(Boolean)
           .map((w, i, all) => (
@@ -135,6 +136,8 @@ export function SplitText({
               {i < all.length - 1 ? " " : ""}
             </span>
           ))}
+        </span>
+      )}
     </Tag>
   );
 }

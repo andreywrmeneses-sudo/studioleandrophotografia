@@ -35,7 +35,7 @@ export function SectionHeader({
       <SplitText
         text={title}
         accent={accent}
-        className="text-title mt-6 text-[clamp(2.8rem,6.4vw,5.6rem)] text-foreground"
+        className="text-title mt-6 text-[clamp(2.8rem,7vw,6.2rem)] text-foreground"
       />
       {text && (
         <Reveal delay={200}>
