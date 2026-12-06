@@ -119,16 +119,22 @@ export function SplitText({
           {i < words.length - 1 || accent ? " " : ""}
         </span>
       ))}
-      {accent && (
-        <span className="split-word split-word--script">
-          <span
-            className={`font-script text-brand ${accentClassName}`}
-            style={{ transitionDelay: `${delay + words.length * stagger}ms` }}
-          >
-            {accent}
-          </span>
-        </span>
-      )}
+      {/* a palavra em script também quebra de linha, uma palavra por vez (senão estoura no celular) */}
+      {accent &&
+        accent
+          .split(" ")
+          .filter(Boolean)
+          .map((w, i, all) => (
+            <span key={`a-${w}-${i}`} className="split-word split-word--script">
+              <span
+                className={`font-script text-brand ${accentClassName}`}
+                style={{ transitionDelay: `${delay + (words.length + i) * stagger}ms` }}
+              >
+                {w}
+              </span>
+              {i < all.length - 1 ? " " : ""}
+            </span>
+          ))}
     </Tag>
   );
 }

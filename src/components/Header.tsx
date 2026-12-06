@@ -144,9 +144,6 @@ export function Header() {
 
             <div className="relative z-10 flex items-center gap-3">
               <ThemeToggle />
-              <a href="#contato" className="btn btn-primary btn-sm hidden sm:inline-flex">
-                Solicitar orçamento
-              </a>
               <button
                 type="button"
                 onClick={() => setOpen((v) => !v)}
@@ -199,7 +196,7 @@ export function Header() {
                     <span className="eyebrow !text-signature">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="text-display text-[2.4rem] text-ivory transition-colors group-hover:text-signature sm:text-5xl">
+                    <span className="text-subtitle text-[2.4rem] text-ivory transition-colors group-hover:text-signature sm:text-5xl">
                       {item.label}
                     </span>
                     <ArrowUpRight className="ml-auto h-5 w-5 self-center text-stone transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-signature" />
@@ -213,14 +210,6 @@ export function Header() {
             className="mt-10 flex flex-col gap-5 transition-opacity duration-700"
             style={{ opacity: open ? 1 : 0, transitionDelay: open ? "650ms" : "0ms" }}
           >
-            <a
-              href="#contato"
-              onClick={() => setOpen(false)}
-              tabIndex={open ? 0 : -1}
-              className="btn btn-primary w-full"
-            >
-              Solicitar orçamento
-            </a>
             <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-stone">
               <a
                 href={CONTACT.instagram}

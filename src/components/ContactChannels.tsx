@@ -57,7 +57,7 @@ export function ContactChannels() {
           <span className="h-px w-8 bg-signature" aria-hidden />
           Atendimento direto
         </span>
-        <p className="text-display mt-4 text-[2rem] leading-tight text-ivory">
+        <p className="text-subtitle mt-4 text-[2rem] leading-tight text-ivory">
           Prefere <span className="font-script text-[1.2em] text-signature">conversar?</span>
         </p>
         <p className="mt-3 text-sm leading-relaxed text-stone">

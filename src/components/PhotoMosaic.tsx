@@ -35,7 +35,7 @@ export function PhotoMosaic({ photos }: { photos: Photo[] }) {
               <span className="absolute inset-x-0 bottom-0 flex translate-y-3 items-end justify-between gap-3 p-4 text-left opacity-0 transition-all duration-700 ease-[var(--ease-out-expo)] group-hover:translate-y-0 group-hover:opacity-100 sm:p-5">
                 <span className="min-w-0">
                   <span className="eyebrow block !text-signature">{photo.category}</span>
-                  <span className="text-display mt-1 block text-lg text-white sm:text-xl">
+                  <span className="text-subtitle mt-1 block text-lg text-white sm:text-xl">
                     {photo.title}
                   </span>
                 </span>

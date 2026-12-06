@@ -57,7 +57,7 @@ export function PhotoTile({
         <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-6">
           <span className="min-w-0 translate-y-1 transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-y-0">
             <span className="eyebrow block !text-signature">{photo.category}</span>
-            <span className="text-display mt-1 block text-lg text-white sm:text-2xl">
+            <span className="text-subtitle mt-1 block text-lg text-white sm:text-2xl">
               {photo.title}
             </span>
           </span>

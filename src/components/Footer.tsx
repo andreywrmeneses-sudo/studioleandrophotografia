@@ -20,7 +20,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 pt-20 pb-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1.2fr]">
         <div>
           <Logo className="h-24" />
-          <p className="text-display mt-7 max-w-xs text-[1.7rem] leading-snug text-ivory">
+          <p className="text-subtitle mt-7 max-w-xs text-[1.7rem] leading-snug text-ivory">
             Fotografia que transforma momentos em{" "}
             <span className="font-script text-[1.25em] text-signature">memória.</span>
           </p>

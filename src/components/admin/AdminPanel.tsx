@@ -99,7 +99,7 @@ function LoginForm() {
         <span className="h-px w-8 bg-signature" aria-hidden />
         Área restrita
       </span>
-      <h1 className="text-display mt-5 text-4xl text-ivory">
+      <h1 className="text-title mt-5 text-5xl text-ivory">
         Painel do <span className="font-script text-[1.2em] text-signature">Studio</span>
       </h1>
 
@@ -724,7 +724,7 @@ function Dashboard({ session }: { session: Session }) {
             <span className="h-px w-8 bg-signature" aria-hidden />
             Painel do studio
           </span>
-          <h1 className="text-display mt-4 text-4xl text-ivory sm:text-5xl">
+          <h1 className="text-title mt-4 text-5xl text-ivory sm:text-6xl">
             Fotos do <span className="font-script text-[1.2em] text-signature">site</span>
           </h1>
         </div>
@@ -776,7 +776,7 @@ function Dashboard({ session }: { session: Session }) {
         }`}
       >
         <ImagePlus className="h-8 w-8 text-signature" strokeWidth={1.4} />
-        <p className="text-display text-2xl text-ivory">
+        <p className="text-subtitle text-2xl text-ivory">
           Adicionar fotos em <span className="italic">{current.label}</span>
         </p>
         <p className="max-w-md text-sm text-stone">

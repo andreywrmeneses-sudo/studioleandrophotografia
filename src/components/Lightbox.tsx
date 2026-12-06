@@ -114,7 +114,7 @@ export function Lightbox({
           />
           <figcaption className="mt-5 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1 text-center">
             <span className="eyebrow !text-signature">{photo.category}</span>
-            <span className="text-display text-xl text-ivory italic">
+            <span className="text-subtitle text-xl text-ivory italic">
               {photo.title ?? photo.alt}
             </span>
           </figcaption>

@@ -61,7 +61,7 @@ function HeroStack({ slides }: { slides: Photo[] }) {
 
   return (
     <div
-      className="relative mx-auto w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[400px]"
+      className="relative mx-auto w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[340px]"
       style={enter(0.35, "blur-in", 1.4)}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -109,7 +109,9 @@ function HeroStack({ slides }: { slides: Photo[] }) {
       <div className="relative mt-8 flex items-end justify-between gap-6">
         <div key={current.id} className="min-w-0" style={{ animation: "blur-in .9s ease both" }}>
           <span className="eyebrow !text-signature">{current.category}</span>
-          <p className="text-display mt-1.5 truncate text-2xl text-ivory italic">{current.title}</p>
+          <p className="text-subtitle mt-1.5 truncate text-2xl text-ivory italic">
+            {current.title}
+          </p>
         </div>
         <span className="text-display shrink-0 text-lg text-stone tabular-nums">
           <span className="text-ivory">{String(index + 1).padStart(2, "0")}</span>
@@ -179,9 +181,9 @@ export function Hero({ photos }: { photos: Photo[] }) {
         Photografia
       </span>
 
-      <div className="mx-auto grid w-full max-w-[1440px] items-center gap-16 px-5 pt-36 pb-24 sm:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-10 lg:pt-44 lg:pb-28">
+      <div className="mx-auto grid w-full max-w-[1440px] items-center gap-16 px-5 pt-36 pb-24 sm:px-8 lg:grid-cols-[1.5fr_0.5fr] lg:gap-10 lg:pt-44 lg:pb-28">
         <div>
-          <h1 className="text-display mt-8 text-[clamp(3rem,7.6vw,7.4rem)] leading-[0.95] text-ivory">
+          <h1 className="text-title mt-8 text-[clamp(2.2rem,13.6vw,6rem)] leading-[0.88] sm:text-[clamp(5rem,12vw,8rem)] lg:text-[clamp(6rem,10.2vw,12rem)] text-ivory">
             <span className="block overflow-hidden pb-[0.06em]">
               <span className="block" style={enter(0.08, "line-up", 1.3)}>
                 Momentos que
@@ -193,7 +195,7 @@ export function Hero({ photos }: { photos: Photo[] }) {
               </span>
             </span>
             <span
-              className="font-script mt-1 block pr-4 pb-[0.12em] text-[1.18em] leading-[0.95] text-signature"
+              className="font-script mt-1 block pr-4 pb-[0.12em] text-[1.3em] leading-[0.95] text-signature sm:text-[1em] lg:text-[1.18em]"
               style={enter(0.55, "script-draw", 1.8)}
             >
               eternizados.
@@ -206,12 +208,6 @@ export function Hero({ photos }: { photos: Photo[] }) {
           >
             Fotografia profissional para esportes, eventos e histórias que merecem ser lembradas.
           </p>
-
-          <div className="mt-10 flex flex-wrap items-center gap-4" style={enter(0.9)}>
-            <a href="#esportes" className="btn btn-outline">
-              Explorar portfólio
-            </a>
-          </div>
 
           <div className="mt-16 hidden items-center gap-5 text-stone sm:flex" style={enter(1.1)}>
             <span className="relative block h-12 w-px overflow-hidden bg-ivory/10" aria-hidden>

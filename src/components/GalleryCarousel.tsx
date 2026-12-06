@@ -185,7 +185,7 @@ export function GalleryCarousel({
               <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-left">
                 <span className="min-w-0">
                   <span className="eyebrow block !text-signature">{photo.category}</span>
-                  <span className="text-display mt-1.5 block text-xl text-white sm:text-2xl">
+                  <span className="text-subtitle mt-1.5 block text-xl text-white sm:text-2xl">
                     {photo.title}
                   </span>
                 </span>

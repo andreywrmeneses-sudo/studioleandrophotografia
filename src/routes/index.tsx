@@ -240,7 +240,7 @@ function WordsBand() {
         {MARQUEE_WORDS.map((w, i) => (
           <span key={w} className="flex items-center">
             <span
-              className={`text-display px-6 text-[clamp(3rem,7vw,6.5rem)] leading-none italic sm:px-10 ${
+              className={`text-title px-6 text-[clamp(3rem,7vw,6.5rem)] leading-none sm:px-10 ${
                 i % 2 === 0
                   ? "text-ivory"
                   : "text-transparent [-webkit-text-stroke:1px_var(--color-stone)]"
@@ -322,7 +322,7 @@ function Heroic() {
           <SplitText
             text="Uma ação de humanidade, registrada"
             accent="eternamente no tempo."
-            className="text-display mt-7 text-[clamp(2.4rem,4.6vw,4.25rem)] text-ivory"
+            className="text-title mt-7 text-[clamp(2.7rem,5.4vw,5rem)] text-ivory"
           />
           <Reveal delay={200}>
             <p className="mt-8 max-w-lg text-[1.02rem] leading-relaxed text-stone">
@@ -331,12 +331,6 @@ function Heroic() {
               estendida a quem precisa. Registrar atos heroicos é transformar coragem em memória —
               imagens que honram quem age quando ninguém está olhando.
             </p>
-          </Reveal>
-          <Reveal delay={300}>
-            <a href="#contato" className="btn btn-primary mt-10">
-              Solicitar orçamento
-              <ArrowRight className="h-4 w-4" />
-            </a>
           </Reveal>
         </div>
       </Container>
@@ -440,7 +434,7 @@ function Events({ photos }: { photos: Photo[] }) {
               className="absolute bottom-5 left-5 bg-ink/80 px-5 py-3 text-ivory backdrop-blur-md sm:bottom-8 sm:left-8"
             >
               <span className="eyebrow block !text-signature">{lead.category}</span>
-              <span className="text-display mt-1 block text-xl italic">{lead.title}</span>
+              <span className="text-subtitle mt-1 block text-xl italic">{lead.title}</span>
             </Reveal>
           </div>
         )}

@@ -93,7 +93,7 @@ export function ContactForm() {
         <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-signature text-on-signature">
           <Check className="h-7 w-7" />
         </span>
-        <h3 className="text-display mt-7 text-4xl text-ivory">
+        <h3 className="text-subtitle mt-7 text-4xl text-ivory">
           Proposta <span className="font-script text-signature">preparada.</span>
         </h3>
         <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-stone">
