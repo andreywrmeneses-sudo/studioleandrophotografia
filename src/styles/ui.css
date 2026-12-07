@@ -225,7 +225,9 @@
   box-shadow:
     0 18px 38px -14px rgba(138, 69, 33, 0.7),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  animation: fab-pulse-day 3.4s ease-out infinite;
+  animation:
+    fab-pulse-day 3.4s ease-out infinite,
+    fab-bob 6s ease-in-out infinite;
 }
 
 .fab--ig {
@@ -243,6 +245,17 @@
   background: #fff;
 }
 
+/* o Instagram pulsa e flutua também — fora de compasso com o WhatsApp */
+.fab--ig {
+  animation:
+    fab-ig-pulse-day 3.4s ease-out 1.1s infinite,
+    fab-bob 7.5s ease-in-out -2.5s infinite;
+}
+
+[data-theme="night"] .fab--ig {
+  animation-name: fab-ig-pulse-night, fab-bob;
+}
+
 /* DE NOITE: ciano da logo */
 [data-theme="night"] .fab--wa {
   background: linear-gradient(135deg, #9cefff 0%, #24d6fc 55%, #0a9cc2 100%);
@@ -250,7 +263,9 @@
   box-shadow:
     0 18px 38px -14px rgba(36, 214, 252, 0.55),
     inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  animation-name: fab-pulse-night;
+  animation:
+    fab-pulse-night 3.4s ease-out infinite,
+    fab-bob 6s ease-in-out infinite;
 }
 
 [data-theme="night"] .fab--ig {
@@ -321,8 +336,52 @@
   }
 }
 
+/* subir e descer bem devagar (usa "translate", que não briga com o hover) */
+@keyframes fab-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+@keyframes fab-ig-pulse-day {
+  0% {
+    box-shadow:
+      0 14px 30px -14px rgba(70, 45, 20, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      0 0 0 0 rgba(196, 112, 58, 0.45);
+  }
+  70%,
+  100% {
+    box-shadow:
+      0 14px 30px -14px rgba(70, 45, 20, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      0 0 0 16px rgba(196, 112, 58, 0);
+  }
+}
+
+@keyframes fab-ig-pulse-night {
+  0% {
+    box-shadow:
+      0 14px 30px -14px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 0 0 0 rgba(36, 214, 252, 0.45);
+  }
+  70%,
+  100% {
+    box-shadow:
+      0 14px 30px -14px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 0 0 16px rgba(36, 214, 252, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .fab--wa {
-    animation: none;
+  .fab--wa,
+  .fab--ig {
+    animation: none !important;
   }
 }
