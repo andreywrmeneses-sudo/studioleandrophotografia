@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { scrollToTarget } from "@/components/effects/SmoothScroll";
-import { ArrowRight, CameraIcon, HeartIcon, SparkIcon, SunIcon } from "@/components/ui/Icons";
+import { CameraIcon, HeartIcon, SparkIcon, SunIcon } from "@/components/ui/Icons";
 import { Photo } from "@/components/ui/Photo";
 import { SiteImage } from "@/components/ui/SiteImage";
 import type { SitePhoto } from "@/lib/site-photos";
@@ -277,27 +276,21 @@ export function Hero({ slides = [] }: { slides?: SitePhoto[] }) {
           <p className="hero__sub hero__fade">
             Casamentos civis, ensaios, aniversários, corridas e shows<span className="hero__sub-more">. Fotografia com a sensibilidade de quem sabe que cada segundo conta</span>.
           </p>
-          <div className="hero__actions hero__fade">
-            <button className="btn btn--ink" onClick={() => scrollToTarget("#portfolio")}>
-              Ver portfólio <ArrowRight width={18} height={18} />
-            </button>
+          <div className="hero__dock">
+            <ul className="hero__dock-in glass" aria-label="Diferenciais">
+              {FEATURES.map(({ icon: Icon, title, text }) => (
+                <li key={title}>
+                  <span className="hero__dock-icon">
+                    <Icon width={20} height={20} />
+                  </span>
+                  <span>
+                    <b>{title}</b>
+                    <small>{text}</small>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-
-        <div className="hero__dock">
-        <ul className="hero__dock-in glass" aria-label="Diferenciais">
-          {FEATURES.map(({ icon: Icon, title, text }) => (
-            <li key={title}>
-              <span className="hero__dock-icon">
-                <Icon width={20} height={20} />
-              </span>
-              <span>
-                <b>{title}</b>
-                <small>{text}</small>
-              </span>
-            </li>
-          ))}
-        </ul>
         </div>
 
         {/* quando a foto toma a tela: a frase da próxima cena */}
