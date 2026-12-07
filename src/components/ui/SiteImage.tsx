@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 
 import type { SitePhoto } from "@/lib/site-photos";
 
@@ -11,8 +12,9 @@ export function SiteImage({
   sizes,
   className = "",
   eager,
-  quality = 80,
+  quality = 90,
   alt,
+  style,
 }: {
   photo: SitePhoto;
   sizes: string;
@@ -20,9 +22,10 @@ export function SiteImage({
   eager?: boolean;
   quality?: 70 | 80 | 90;
   alt?: string;
+  style?: CSSProperties;
 }) {
   return (
-    <div className={`ph ${className}`}>
+    <div className={`ph ${className}`} style={style}>
       <Image
         src={photo.src}
         alt={alt ?? photo.alt}

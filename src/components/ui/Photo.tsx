@@ -21,7 +21,7 @@ interface Props {
  * Foto real do portfólio, servida pelo otimizador do Next (AVIF/WebP no
  * tamanho certo para cada tela) com o borrão da própria foto enquanto carrega.
  */
-export function Photo({ slug, alt, sizes, className = "", imgClassName = "", focus, eager, quality = 80, style }: Props) {
+export function Photo({ slug, alt, sizes, className = "", imgClassName = "", focus, eager, quality = 90, style }: Props) {
   const p = photo(slug);
   return (
     <div className={`ph ${className}`} style={style}>

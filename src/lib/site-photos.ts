@@ -4,6 +4,35 @@ import { photo as localPhoto, type PhotoSlug } from "@/data/photos";
 import { publicPhotoUrl, SECTIONS, supabaseKey, supabaseUrl, type PhotoRow, type Section } from "@/lib/photo-model";
 
 /** Foto pronta para o site — venha do banco (Supabase) ou das fotos de reserva. */
+/** WebP: largura e altura lidas dos primeiros bytes (VP8, VP8L ou VP8X). */
+function webpSize(b: Uint8Array): { w: number; h: number } | null {
+  const tag = (o: number) => String.fromCharCode(b[o], b[o + 1], b[o + 2], b[o + 3]);
+  if (b.length < 30 || tag(0) !== "RIFF" || tag(8) !== "WEBP") return null;
+  const kind = tag(12);
+  if (kind === "VP8 ") return { w: (b[26] | (b[27] << 8)) & 0x3fff, h: (b[28] | (b[29] << 8)) & 0x3fff };
+  if (kind === "VP8L") {
+    const bits = b[21] | (b[22] << 8) | (b[23] << 16) | (b[24] << 24);
+    return { w: (bits & 0x3fff) + 1, h: ((bits >> 14) & 0x3fff) + 1 };
+  }
+  if (kind === "VP8X") return { w: 1 + (b[24] | (b[25] << 8) | (b[26] << 16)), h: 1 + (b[27] | (b[28] << 8) | (b[29] << 16)) };
+  return null;
+}
+
+/* o caminho de cada foto é único (uuid) e nunca muda: o tamanho fica guardado em memória */
+const sizeCache = new Map<string, { w: number; h: number } | null>();
+
+async function probeSize(url: string): Promise<{ w: number; h: number } | null> {
+  if (sizeCache.has(url)) return sizeCache.get(url) ?? null;
+  try {
+    const res = await fetch(url, { headers: { Range: "bytes=0-63" }, signal: AbortSignal.timeout(3000), cache: "no-store" });
+    const size = res.ok || res.status === 206 ? webpSize(new Uint8Array(await res.arrayBuffer())) : null;
+    sizeCache.set(url, size);
+    return size;
+  } catch {
+    return null; // não guarda a falha: tenta de novo na próxima
+  }
+}
+
 export interface SitePhoto {
   id: string;
   src: string;
@@ -76,10 +105,14 @@ export function fallbackPhotos(): SitePhotos {
   };
 }
 
-function toPhoto(base: string, row: PhotoRow): SitePhoto {
+async function toPhoto(base: string, row: PhotoRow): Promise<SitePhoto> {
+  const src = publicPhotoUrl(base, row.path);
+  const size = await probeSize(src);
   return {
     id: row.id,
-    src: publicPhotoUrl(base, row.path),
+    src,
+    width: size?.w,
+    height: size?.h,
     alt: row.alt || row.title || "Fotografia do Studio Leandro Photografia",
     title: row.title,
     category: row.category || CATEGORY[row.section],
@@ -111,7 +144,7 @@ export async function loadSitePhotos(): Promise<SitePhotos> {
 
     const result = { ...fallback };
     for (const { id } of SECTIONS) {
-      const list = rows.filter((r) => r.section === id).map((r) => toPhoto(url, r));
+      const list = await Promise.all(rows.filter((r) => r.section === id).map((r) => toPhoto(url, r)));
       if (list.length > 0) result[id] = list;
     }
     return result;

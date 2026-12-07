@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 
 import { ArrowRight } from "@/components/ui/Icons";
 import { SiteImage } from "@/components/ui/SiteImage";
@@ -10,6 +10,10 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/motion";
 
 export type ServiceScene = Service & { media: SitePhoto[] };
+
+/** Abaixo disso a foto fica mole se for esticada na tela inteira. */
+const LOWRES = 1000;
+const isLow = (media: SitePhoto[]) => media.some((p) => p.width !== undefined && p.width < LOWRES);
 
 /**
  * Especialidades — nada de cards: cada serviço é uma cena de tela cheia com
@@ -26,7 +30,7 @@ export function Services({ scenes }: { scenes: ServiceScene[] }) {
       panels.forEach((panel, i) => {
         const next = panels[i + 1];
         const card = panel.querySelector(".svc__scene");
-        const img = panel.querySelectorAll(".svc__media img");
+        const img = panel.querySelectorAll(".svc__media .ph:not(.svc__ambient) img");
 
         gsap.fromTo(img, { scale: 1.14 }, { scale: 1, ease: "none", scrollTrigger: { trigger: panel, start: "top bottom", end: "top top", scrub: 0.6 } });
 
@@ -61,16 +65,30 @@ export function Services({ scenes }: { scenes: ServiceScene[] }) {
       </header>
 
       <div className="svc__list">
-        {scenes.map((s) => (
+        {scenes.map((s) => {
+          const low = isLow(s.media);
+          return (
           <article className="svc__panel" key={s.id} id={`svc-${s.id}`} aria-labelledby={`svc-${s.id}-t`}>
             <div className="svc__scene">
-              <div className={`svc__media svc__media--${s.media.length}`}>
+              {/* foto de baixa resolução: mostrada no tamanho em que ela aguenta,
+                  sobre um fundo desfocado dela mesma (em vez de esticada e mole) */}
+              {low && <SiteImage photo={s.media[0]} alt="" className="svc__ambient" sizes="40vw" quality={70} />}
+              <div className={`svc__media svc__media--${s.media.length}${low ? " svc__media--low" : ""}`}>
                 {s.media.map((p, k) => (
                   <SiteImage
                     key={`${p.id}-${k}`}
                     photo={p}
                     alt=""
-                    sizes={s.media.length > 2 ? "(max-width: 900px) 50vw, 34vw" : s.media.length === 2 ? "(max-width: 900px) 100vw, 55vw" : "(max-width: 900px) 100vw, 96vw"}
+                    style={low && p.width && p.height ? ({ "--ar": `${p.width} / ${p.height}` } as CSSProperties) : undefined}
+                    sizes={
+                      low
+                        ? "(max-width: 900px) 70vw, 30vw"
+                        : s.media.length > 2
+                          ? "(max-width: 900px) 50vw, 34vw"
+                          : s.media.length === 2
+                            ? "(max-width: 900px) 100vw, 55vw"
+                            : "(max-width: 900px) 100vw, 96vw"
+                    }
                   />
                 ))}
               </div>
@@ -95,7 +113,8 @@ export function Services({ scenes }: { scenes: ServiceScene[] }) {
               </div>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

@@ -2,8 +2,8 @@
  * Converte qualquer imagem do navegador para WebP, reduzindo o tamanho.
  * Roda no aparelho de quem está enviando: o servidor não gasta nada.
  */
-const MAX_SIDE = 2000;
-const QUALITY = 0.82;
+const MAX_SIDE = 2400;
+const QUALITY = 0.9;
 
 export async function toWebp(file: File): Promise<Blob> {
   let bitmap: ImageBitmap;
