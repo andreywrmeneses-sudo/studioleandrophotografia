@@ -1,10 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 import { ArrowRight, ClockIcon, InstagramIcon, MailIcon, PinIcon, WhatsappIcon } from "@/components/ui/Icons";
 import { Photo } from "@/components/ui/Photo";
 import { CONTACT, whatsappUrl } from "@/data/site";
+
+/** Hoje em São Luís (AAAA-MM-DD): menor data que o calendário aceita. */
+const todayInSaoLuis = () =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "America/Fortaleza", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+const noSubscribe = () => () => {};
 
 const KINDS = ["Casamento civil", "Ensaio gestante / casal / família", "Chá revelação ou aniversário", "Corrida ou evento esportivo", "Show, festa ou evento", "Outro"];
 
@@ -20,6 +25,8 @@ export function Contact() {
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [sent, setSent] = useState(false);
+  // vazio no servidor: a data certa só existe no navegador (a página fica em cache por até 1 minuto)
+  const today = useSyncExternalStore(noSubscribe, todayInSaoLuis, () => "");
 
   const text = () => {
     const d = date ? new Date(`${date}T12:00:00`).toLocaleDateString("pt-BR") : "";
@@ -37,6 +44,7 @@ export function Contact() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!consent) return;
+    if (date && today && date < today) return; // data passada (digitada à mão): não envia
     window.open(whatsappUrl(text()), "_blank", "noopener,noreferrer");
     setSent(true);
   };
@@ -112,7 +120,7 @@ export function Contact() {
           </label>
           <label>
             <span>Data (se já tiver)</span>
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} name="data" />
+            <input type="date" value={date} min={today || undefined} onChange={(e) => setDate(e.target.value)} name="data" />
           </label>
           <label>
             <span>Sua proposta</span>
