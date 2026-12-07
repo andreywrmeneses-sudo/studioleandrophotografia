@@ -269,3 +269,10 @@
     display: none;
   }
 }
+
+/* no celular o botão "Agendar ensaio" do topo sai (o WhatsApp flutuante cobre) */
+@media (max-width: 700px) {
+  .hd__cta {
+    display: none;
+  }
+}
