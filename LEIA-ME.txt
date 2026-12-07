@@ -1,0 +1,23 @@
+STUDIO LEANDRO PHOTOGRAFIA — site novo (Next.js + TypeScript)
+=============================================================
+
+COMO RODAR
+1. Abra o terminal nesta pasta.
+2. npm install        (só na primeira vez)
+3. npm run dev        e abra http://localhost:3000
+
+PARA PUBLICAR
+npm run build  → gera a versão de produção (a Vercel faz isso sozinha).
+
+ONDE MEXER
+- Textos, serviços, contatos, horários e depoimentos: src/data/site.ts
+- Fotos do portfólio (ordem, legenda, categoria):   src/data/photos.ts
+- Cores e fontes:                                     src/styles/base.css
+- Animações de entrada (padrão do site):              src/components/effects/Reveals.tsx
+- Abertura com a lente (a foto que sai da lente):     src/components/sections/Hero.tsx
+
+FOTOS NOVAS
+Coloque o arquivo em ../_fontes-site-novo/, adicione uma linha no MANIFEST de
+scripts/prepare-images.mjs e rode:  node scripts/prepare-images.mjs
+Ele converte para WebP, gera o borrão de carregamento e atualiza
+src/data/photos.generated.json.

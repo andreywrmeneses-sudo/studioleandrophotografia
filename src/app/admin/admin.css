@@ -1,0 +1,82 @@
+/* Painel /admin — Tailwind só aqui (o site público usa CSS próprio).
+   As classes vieram do painel do site anterior. */
+@import "tailwindcss" source(none);
+@source "../../components/admin";
+
+@theme {
+  --color-ink: #0f0e0d;
+  --color-ink-2: #1a1816;
+  --color-ink-3: #262320;
+  --color-ivory: #f4efe8;
+  --color-stone: #a39a90;
+  --color-signature: #24d6fc;
+  --color-on-signature: #04222b;
+  --color-destructive: #ff6b5b;
+  --font-sans: var(--font-body);
+}
+
+.admin-root {
+  font-family: var(--font-body);
+}
+
+.admin-root .text-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.admin-root .font-script {
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+.admin-root .text-subtitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.admin-root .eyebrow {
+  color: var(--color-stone);
+}
+
+.admin-root .eyebrow::before {
+  display: none;
+}
+
+.admin-root .btn-primary {
+  background: var(--color-signature);
+  color: var(--color-on-signature);
+}
+
+.admin-root .btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.admin-root .btn-outline {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--color-ivory);
+}
+
+.admin-root .btn-outline:hover {
+  border-color: var(--color-signature);
+  color: var(--color-signature);
+}
+
+.admin-root .btn-sm {
+  --h: 42px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+body:has(.admin-root) {
+  background: var(--color-ink);
+}
+
+/* a intro e a barra de progresso são do site público */
+body:has(.admin-root) .intro,
+body:has(.admin-root) .progress {
+  display: none;
+}

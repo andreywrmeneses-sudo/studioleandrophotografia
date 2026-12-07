@@ -1,3 +1,8 @@
+"use client";
+/* Painel trazido do site anterior (testado em produção): os efeitos que sincronizam
+   o formulário com a foto/sessão são intencionais. */
+/* eslint-disable react-hooks/set-state-in-effect */
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import {
@@ -38,11 +43,12 @@ import {
   BUCKET,
   SECTIONS,
   getSupabase,
+  initSupabase,
+  notifySite,
   photoUrl,
-  supabaseConfigured,
   type PhotoRow,
   type Section,
-} from "@/lib/supabase";
+} from "@/lib/supabase-browser";
 import { formatBytes, toWebp } from "@/lib/image-convert";
 
 function niceTitle(filename: string) {
@@ -197,6 +203,7 @@ function PhotoCard({
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={`${photoUrl(photo.path)}`}
           alt={photo.alt || photo.title}
@@ -447,6 +454,7 @@ function ReorderRow({
         >
           <GripVertical className="h-6 w-6" />
         </button>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={photoUrl(photo.path)}
           alt=""
@@ -509,7 +517,7 @@ function ReorderRow({
   );
 }
 
-function Dashboard({ session }: { session: Session }) {
+function Dashboard() {
   const sb = getSupabase();
   const [section, setSection] = useState<Section>("esportes");
   const [photos, setPhotos] = useState<PhotoRow[]>([]);
@@ -591,6 +599,7 @@ function Dashboard({ session }: { session: Session }) {
     setProgress(null);
     setBusy(false);
     await load();
+    if (done > 0) notifySite();
     if (failed.length)
       setNotice({
         kind: "err",
@@ -610,7 +619,7 @@ function Dashboard({ session }: { session: Session }) {
     if (error) {
       fail(error);
       load();
-    }
+    } else notifySite();
   };
 
   /** Grava a nova ordem: a posição na lista vira o sort_order (1, 2, 3…). */
@@ -635,6 +644,7 @@ function Dashboard({ session }: { session: Session }) {
           failed.error?.message ?? "Não foi possível salvar a nova ordem. Entre de novo e tente.",
       });
     }
+    if (!failed) notifySite();
     await load();
     setBusy(false);
   };
@@ -686,6 +696,7 @@ function Dashboard({ session }: { session: Session }) {
       fail(e);
     }
     setProgress(null);
+    notifySite();
     await load();
     setBusy(false);
   };
@@ -709,6 +720,7 @@ function Dashboard({ session }: { session: Session }) {
           ? "Foto apagada."
           : "Foto removida do site, mas o arquivo ficou no armazenamento.",
       });
+      notifySite();
     }
     await load();
     setBusy(false);
@@ -729,7 +741,9 @@ function Dashboard({ session }: { session: Session }) {
           </h1>
         </div>
         <div className="flex items-center gap-4">
-          <span className="hidden text-sm text-stone sm:block">{session.user.email}</span>
+          <a href="/" target="_blank" rel="noreferrer" className="btn btn-outline btn-sm">
+            Ver o site
+          </a>
           <button
             type="button"
             className="btn btn-outline btn-sm"
@@ -779,6 +793,7 @@ function Dashboard({ session }: { session: Session }) {
         <p className="text-subtitle text-2xl text-ivory">
           Adicionar fotos em <span className="italic">{current.label}</span>
         </p>
+        <p className="max-w-md text-sm text-signature">{current.hint}</p>
         <p className="max-w-md text-sm text-stone">
           Arraste as fotos para cá ou escolha no aparelho. Elas são convertidas para WebP e
           reduzidas automaticamente antes de enviar.
@@ -918,7 +933,8 @@ function Dashboard({ session }: { session: Session }) {
 
 /* ------------------------------------------------------------------ */
 
-export function AdminPanel() {
+export function AdminPanel({ url, anonKey }: { url: string; anonKey: string }) {
+  const supabaseConfigured = Boolean(url && anonKey);
   const [session, setSession] = useState<Session | null>(null);
   const [ready, setReady] = useState(false);
 
@@ -927,14 +943,14 @@ export function AdminPanel() {
       setReady(true);
       return;
     }
-    const sb = getSupabase();
+    const sb = initSupabase(url, anonKey);
     sb.auth.getSession().then(({ data }) => {
       setSession(data.session);
       setReady(true);
     });
     const { data } = sb.auth.onAuthStateChange((_e, s) => setSession(s));
     return () => data.subscription.unsubscribe();
-  }, []);
+  }, [supabaseConfigured, url, anonKey]);
 
   if (!supabaseConfigured)
     return (
@@ -952,7 +968,7 @@ export function AdminPanel() {
     );
 
   return session ? (
-    <Dashboard session={session} />
+    <Dashboard />
   ) : (
     <div className="grid min-h-[100svh] place-items-center px-5 py-16">
       <LoginForm />

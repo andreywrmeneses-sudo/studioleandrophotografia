@@ -1,0 +1,239 @@
+/* ── Portfólio ─────────────────────────────────────────────── */
+.gl {
+  padding: clamp(100px, 13vw, 190px) 0 clamp(90px, 12vw, 170px);
+  background: var(--paper);
+}
+
+.gl__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: clamp(40px, 5vw, 70px);
+}
+
+.gl__head .section-title {
+  margin-top: 22px;
+  max-width: 13ch;
+}
+
+.gl__filters {
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(235, 228, 218, 0.6);
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+
+.gl__filters::-webkit-scrollbar {
+  display: none;
+}
+
+.gl__filter {
+  flex: none;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink-2);
+  transition:
+    background-color 0.35s,
+    color 0.35s;
+}
+
+.gl__filter:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.gl__filter[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--sand);
+}
+
+/* mosaico em colunas (masonry) */
+.gl__grid {
+  columns: 4 260px;
+  column-gap: 14px;
+}
+
+.gl__item {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-bottom: 14px;
+  border-radius: 20px;
+  overflow: hidden;
+  break-inside: avoid;
+  cursor: zoom-in;
+  background: var(--sand-3);
+}
+
+.gl__item .ph {
+  position: absolute;
+  inset: 0;
+}
+
+.gl__item img {
+  transition: transform 1.2s var(--ease-apple);
+}
+
+.gl__item:hover img {
+  transform: scale(1.05);
+}
+
+.gl__tag {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.4s,
+    transform 0.5s var(--ease-apple);
+}
+
+.gl__item:hover .gl__tag,
+.gl__item:focus-visible .gl__tag {
+  opacity: 1;
+  transform: none;
+}
+
+.gl__more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: clamp(36px, 4vw, 60px);
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.gl__more p {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(18px, 1.6vw, 22px);
+  letter-spacing: -0.02em;
+}
+
+.gl__more > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 700px) {
+  .gl__grid {
+    columns: 2;
+    column-gap: 8px;
+  }
+  .gl__item {
+    margin-bottom: 8px;
+    border-radius: 14px;
+  }
+  .gl__tag {
+    display: none;
+  }
+}
+
+/* ── Visualizador em tela cheia ────────────────────────────── */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 70px 16px 96px;
+  background: rgba(10, 9, 8, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  touch-action: pan-y;
+  outline: none;
+}
+
+.lb__fig {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-height: 100%;
+  animation: lb-in 0.5s var(--ease-apple);
+}
+
+.lb__img {
+  position: relative;
+  width: min(92vw, 1200px);
+  height: calc(100svh - 210px);
+}
+
+.lb__img img {
+  user-select: none;
+}
+
+.lb__fig figcaption {
+  max-width: 60ch;
+  text-align: center;
+  font-size: 14px;
+  color: var(--on-night-muted);
+}
+
+.lb__fig figcaption em {
+  font-style: normal;
+  opacity: 0.8;
+}
+
+.lb__fig figcaption span {
+  margin-right: 6px;
+  color: var(--brand);
+  font-weight: 600;
+}
+
+@keyframes lb-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.lb__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.lb__nav {
+  position: absolute;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--on-night);
+}
+
+.lb__nav button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}

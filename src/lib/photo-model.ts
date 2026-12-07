@@ -1,7 +1,7 @@
 /**
- * Modelo das fotos (tipos, seções e endereço público das imagens).
- * Sem nenhuma biblioteca: pode ser usado pelo site público no servidor
- * sem carregar o cliente do Supabase, que só o painel /admin precisa.
+ * Modelo do banco de fotos (o mesmo do site anterior — mesma tabela `photos`
+ * e o mesmo bucket `fotos` no Supabase). Sem bibliotecas: serve ao servidor
+ * e ao painel.
  */
 export const BUCKET = "fotos";
 
@@ -21,15 +21,23 @@ export type PhotoRow = {
   created_at: string;
 };
 
-export const SECTIONS: { id: Section; label: string }[] = [
-  { id: "hero", label: "Abertura" },
-  { id: "esportes", label: "Esportes" },
-  { id: "eventos", label: "Eventos" },
-  { id: "maratonas", label: "Maratonas" },
-  { id: "shows", label: "Shows" },
-  { id: "melhores", label: "Melhores do mês" },
+export const SECTIONS: { id: Section; label: string; hint: string }[] = [
+  { id: "hero", label: "Abertura", hint: "Fotos que se alternam dentro da lente, no topo do site" },
+  { id: "esportes", label: "Esportes", hint: "Especialidade Esportes e o portfólio" },
+  { id: "eventos", label: "Eventos", hint: "Casamentos, aniversários e eventos — especialidade e portfólio" },
+  { id: "maratonas", label: "Maratonas", hint: "Especialidade Maratonas e o portfólio" },
+  { id: "shows", label: "Shows", hint: "Especialidade Shows e o portfólio" },
+  { id: "melhores", label: "Melhores do mês", hint: "A seção de curadoria “Melhores fotos do mês”" },
 ];
 
-export function photoUrl(path: string) {
-  return `${import.meta.env["VITE_SUPABASE_URL"] as string}/storage/v1/object/public/${BUCKET}/${path}`;
+export function supabaseUrl() {
+  return process.env.VITE_SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+}
+
+export function supabaseKey() {
+  return process.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
+}
+
+export function publicPhotoUrl(base: string, path: string) {
+  return `${base}/storage/v1/object/public/${BUCKET}/${path}`;
 }

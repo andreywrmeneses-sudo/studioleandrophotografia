@@ -1,0 +1,108 @@
+/* ── Manifesto ─────────────────────────────────────────────── */
+.mf {
+  position: relative;
+  padding: clamp(110px, 16vw, 220px) 0 clamp(100px, 14vw, 200px);
+  background: var(--sand);
+  overflow: hidden;
+}
+
+.mf__grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(40px, 6vw, 110px);
+  align-items: center;
+}
+
+.mf__text {
+  margin-top: 28px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(30px, 3.6vw, 58px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+
+.mf__word.sunlit {
+  font-weight: 600;
+}
+
+.mf__sign {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 44px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.mf__logo {
+  height: 64px;
+  color: var(--brand-ink);
+}
+
+.mf__sign p {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.mf__sign span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* três fotos flutuando em profundidades diferentes */
+.mf__stack {
+  position: relative;
+  height: clamp(420px, 44vw, 640px);
+}
+
+.mf__float {
+  position: absolute;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+}
+
+.mf__float--a {
+  width: 62%;
+  aspect-ratio: 4 / 5;
+  right: 0;
+  top: 0;
+}
+
+.mf__float--b {
+  width: 48%;
+  aspect-ratio: 1;
+  left: 0;
+  top: 36%;
+}
+
+.mf__float--c {
+  width: 38%;
+  aspect-ratio: 3 / 4;
+  right: 12%;
+  bottom: -6%;
+}
+
+@media (max-width: 900px) {
+  .mf__grid {
+    grid-template-columns: 1fr;
+  }
+  .mf__stack {
+    height: 116vw;
+    margin-top: 10px;
+  }
+  .mf__float--a {
+    width: 64%;
+  }
+  .mf__float--b {
+    width: 52%;
+  }
+  .mf__float--c {
+    width: 42%;
+    right: 6%;
+    bottom: 0;
+  }
+}

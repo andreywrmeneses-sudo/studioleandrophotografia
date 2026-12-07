@@ -1,0 +1,160 @@
+/* ── Sobre ─────────────────────────────────────────────────── */
+.ab {
+  padding: clamp(100px, 13vw, 190px) 0;
+  background: var(--sand);
+}
+
+.ab__grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(40px, 7vw, 120px);
+  align-items: center;
+}
+
+.ab__media {
+  position: relative;
+}
+
+.ab__frame {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #222;
+}
+
+.ab__par {
+  height: 118%;
+  margin-top: -9%;
+}
+
+.ab__par .ph {
+  height: 100%;
+}
+
+.ab__par img {
+  object-position: 50% 30%;
+}
+
+.ab__badge {
+  position: absolute;
+  right: clamp(-30px, -2vw, 0px);
+  bottom: 9%;
+  display: grid;
+  gap: 2px;
+  padding: 16px 22px;
+  border-radius: 20px;
+}
+
+.ab__badge b {
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+.ab__badge span {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.ab__copy {
+  display: grid;
+  gap: 26px;
+}
+
+.ab__copy .section-title {
+  font-size: clamp(38px, 5vw, 84px);
+  max-width: 14ch;
+}
+
+.ab__text {
+  display: grid;
+  gap: 16px;
+  max-width: 54ch;
+  font-size: clamp(16px, 1.2vw, 18px);
+  color: var(--ink-2);
+}
+
+.ab__quote {
+  padding-left: 22px;
+  border-left: 2px solid var(--brand);
+}
+
+.ab__quote p {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(20px, 1.8vw, 27px);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.ab__quote footer {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--brand-ink);
+}
+
+.ab__ig {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.ab__ig a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px 14px 14px;
+  border-radius: 20px;
+  transition: transform 0.5s var(--ease-apple);
+}
+
+.ab__ig a:hover {
+  transform: translateY(-3px);
+}
+
+.ab__ig a > span:nth-child(2) {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+}
+
+.ab__ig b {
+  font-family: var(--font-display);
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ab__ig small {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.ab__ig-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--sand);
+}
+
+@media (max-width: 900px) {
+  .ab__grid {
+    grid-template-columns: 1fr;
+  }
+  .ab__media {
+    max-width: 520px;
+  }
+  .ab__badge {
+    right: 12px;
+  }
+  .ab__ig {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "ensaio-praia-danca": {
+    "src": "/photos/ensaio-praia-danca.webp",
+    "width": 1440,
+    "height": 1440,
+    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoQABAAA4BaJQBdgMV94TmEathAAP737ud0jvN31FnQfLknU48kin6F9Ykn4CseFClpjp8h5ghGFyCccYFpxsUtYAA="
+  },
+  "cha-revelacao-fumaca": {
+    "src": "/photos/cha-revelacao-fumaca.webp",
+    "width": 1440,
+    "height": 1920,
+    "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JagCdACHYSlHKV8mPCpVgAP7zcANeVI6cTWrh6y3baowQqfplszoVg8O/L1CdlW2gKPCahx0trA1Ks2GN4o4r3GZbn9IAGFdQf6aeMLWLJYuSEi7Xn4y4Uv4uFr0gAAA="
+  },
+  "cha-revelacao-abraco": {
+    "src": "/photos/cha-revelacao-abraco.webp",
+    "width": 1440,
+    "height": 1440,
+    "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQAgCdASoQABAAA4BaJbACdIDZgsy/yR4LMAAA/vYga2Iv+CKN8Mu7FwQT4vYN0TkbxMgYQc+rZEuVvypfkdvITk03X+1YpaYkD4ibYu5KdpFpSjuQrnV12QbTtQYcX8K4oNyAAAA="
+  },
+  "cha-revelacao-beijo": {
+    "src": "/photos/cha-revelacao-beijo.webp",
+    "width": 1440,
+    "height": 1440,
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQABAAA4BaJQBWACHYPE59fMAA/vfmr0rT+lP2G+tSqqLHqGYNtYsLJJt8npRhs86RouvPaFy5fHSeFIvGL5EDTgAAAA=="
+  },
+  "gestante-praia": {
+    "src": "/photos/gestante-praia.webp",
+    "width": 1440,
+    "height": 1440,
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoQABAAA4BaJQBOgB9iyDxHmrnAAP709OL8sVhxcRubNvvKeFiMqi3LNvIX5cLvDhEebkX7lgEqTh/22yYWkA3i0ugAAA=="
+  },
+  "gestante-casal": {
+    "src": "/photos/gestante-casal.webp",
+    "width": 1440,
+    "height": 1440,
+    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQABAAA4BaJYgCdAD2O/sv9vhAAP72INLT/a6dKD2GBNkjhVQPHqe/ugJWmdEu9VIijW6xfRSwROl7At5G+Y7ZZj4sO4GtTxMNCOlBFfkOlgAA"
+  },
+  "gestante-detalhe": {
+    "src": "/photos/gestante-detalhe.webp",
+    "width": 1440,
+    "height": 1920,
+    "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAwBACdASoQABUAPu1mq04ppaQiMAgBMB2JagC7IExC9s4ydw3x6w0sWlgA/vHfH4fx22CAMIsJEhZUWsDgpGhKxtRfQ2aG4OwXAd36wHrlQJyiNZi6akUPqfJ4oJMZTf0wXPHo68BXeX++c/+pXG/MLg4++2UyaBx2TdVxDn1IG9oDrhDQAAAA"
+  },
+  "gestante-sorriso": {
+    "src": "/photos/gestante-sorriso.webp",
+    "width": 1440,
+    "height": 1440,
+    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQABAAA4BaJYgCdAD2O/sv9uEAAP72INLT/a6dKD2GBNkjhVQPHqe/ugJWmdEu9VIijW6xfRSwROl7E77moYCWM59WM3Roccj8TJrgh6tv4gAA"
+  },
+  "gestante-olhar": {
+    "src": "/photos/gestante-olhar.webp",
+    "width": 1440,
+    "height": 1440,
+    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoQABAAA4BaJZACdADGz1VVbAD+9wyffqwaUQlYH7bzt423eLJx+207bpD9YEq1YWev1OO7Ezlp/1ggVpO260r5Pmhfu5M7ZROL7/WCvyHSwAAA"
+  },
+  "casamento-aliancas": {
+    "src": "/photos/casamento-aliancas.webp",
+    "width": 1440,
+    "height": 1920,
+    "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAwBACdASoQABUAPu1iqU2ppaOiMAgBMB2JZAAD5Jofy6Agr+KHqTWaQBgAzjiyJbSZjMCZRz5ch5bfPgpzBXzooITqQdwxsvpfx3KJtCIiZqhCse12LyDq4ieiPxgpt0mpySPgQc48rGCDoNUafB90Z39LM69gE63kziOQFxbwSKZDrCs74EZrV78TS+7C8gA="
+  },
+  "casamento-festa": {
+    "src": "/photos/casamento-festa.webp",
+    "width": 1440,
+    "height": 1920,
+    "blur": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JQBdgMYxYHbNygeupwf7UTQYgAP5BACt7noXSzsTXTHyCcF6Lk5FLS8HrRtuAXyPgiUH9165jY8jFP8Vq2pan5e4x9b99f3nv8Uj7T8FGNyDR7C8s3IjjsyvAuLVflFYdVn4gOIrzHbNLt2zrjRBPYFnUGrL+Rh5v8FVcdoAAAA=="
+  },
+  "casamento-familia": {
+    "src": "/photos/casamento-familia.webp",
+    "width": 1440,
+    "height": 1440,
+    "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQAgCdASoQABAAA4BaJQBOj+AQTxS/zhv4FAAA/u/GvO8UySEt7ji4/wqHDFj+eedtllU1yKZwihM0qKlWP6ocC33JOamb3qiKrNL4rvciEvc5/JRs9mdXe8MiAqjtrnbCflmAoeATjE3P6FEMPmVP+AaSgPJ+gV6TzWSSAAA="
+  },
+  "casamento-noiva": {
+    "src": "/photos/casamento-noiva.webp",
+    "width": 1440,
+    "height": 1919,
+    "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JYwC7ABmST7MKsKD1c7PoAP7XbO4R9+zP0dKr02DE1qCtHDHW07AMAofTbjIO9yLgivSNX3LzXAZ+HGpOySDS93r3o+o0wGHwEm/otkPpMsD7fDF4FSqpJ0fQY+qVxhcLoFCQ4J5nhkKWAAA="
+  },
+  "casamento-casal": {
+    "src": "/photos/casamento-casal.webp",
+    "width": 1440,
+    "height": 1440,
+    "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQAgCdASoQABAAA4BaJQBOgMVz5wEepjcdiCwA/o0uobUfc11tLnlVw65q6uSV0RhxHGdToxF7GSVnD0SRu6xu6+/rDAAW6DzxpEnKwNHwO0dE/obFrUGiIFVd3QmBu0n7QxqPcMIKbLSUFlufuF77UitTcxRlU6091B7DhTTgAA=="
+  },
+  "casamento-aplausos": {
+    "src": "/photos/casamento-aplausos.webp",
+    "width": 1440,
+    "height": 1440,
+    "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQAgCdASoQABAAA4BaJbACdAYvDNMO3CCAAP7fbDLpBnapmpZ3PrCzUg0GAbHTRre//eIsIPtqGRITK6cWGPzISZ0q02w5Y7tQ0ruygAdlA7EfrPSD9lvto9ls4kN+biZksCLMPUBIdABE/GAPrAXgAAA="
+  },
+  "casamento-abraco": {
+    "src": "/photos/casamento-abraco.webp",
+    "width": 1440,
+    "height": 1431,
+    "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQAgCdASoQABAAA4BaJYgCdH8AglyyK9NrnIOwAAD+CdMJ14xkKz7XzkcBQ0M2cJYF2z1e/UMImRt5VzxhHEyQvRAyPBwayRcQOC4FX5fWxzpk7DkcX3Qln9jIDaFuzBaBDw3eRXmlXmrH44t+HBWxUfgvG2+tWnPoPCb1jF58AA0zwAA="
+  },
+  "casamento-entrada": {
+    "src": "/photos/casamento-entrada.webp",
+    "width": 1376,
+    "height": 768,
+    "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAQCdASoQAAkAA4BaJZQCdAYtpuEfz7gA/mfb7TsEdjw+W+LChbylRSMesG6xgoatvXixqWf7fjn9TDa5Iac40AvOpwaAgovHFWvkbuzDaB+J3+feQEPQdT46A4gAAAA="
+  },
+  "noiva-chegada": {
+    "src": "/photos/noiva-chegada.webp",
+    "width": 640,
+    "height": 960,
+    "blur": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JaACdAYvWwFmkLOiCfMvr4EklsngA/gLiwSdwp2TbixA+RUthnwsRSf8o0hXmlRQDRVm61MBp2FjNIe+YAlP7ckuA1mv/mGyxSIUErFp/VZkNNteRM0ApBhbl1688CX8CjdVEOdbLp50ef8+PlTbvmE/8MzDvTBtnypMfISiFhn1GG+I6WX2y/rPiau9htlx1hISY0dIIIfrtgAA="
+  },
+  "maratona-podio": {
+    "src": "/photos/maratona-podio.webp",
+    "width": 640,
+    "height": 853,
+    "blur": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JbAC7ABG1MyWfhS6YIAD9nEkhfamM4BwnuewcsbRbCINDL17s7TJwejJ2ptViM2ryBOqT4dHcH3k5KERkv7LriG5eb/+CFbom8X+n75K3r9E7sQmCvwaYJfNpzf5aU2Vonu7K3MXssimWWjR8LIEu+ZTx/k/McUIoAA=="
+  },
+  "maratona-juntos": {
+    "src": "/photos/maratona-juntos.webp",
+    "width": 640,
+    "height": 853,
+    "blur": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACdMoADC6SgbRfnJqVhXgD33oV/bhQMfeECTCr09Kejs/0nJmpDDvXga8U0q2ii279dvzQgZym/fXKBZT1cVg/drLA1aHDEm9oLvWk6544WD/Db18pa3LFYkVG5kmfV7xkZObPfzGfd8JR1fqTLD/9UcqDDOYAJsAAA"
+  },
+  "maratona-medalhas": {
+    "src": "/photos/maratona-medalhas.webp",
+    "width": 640,
+    "height": 853,
+    "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JZgC/OYx2qTxUyGxkM6ku4mcAAPuan78ijh6LTIHZeD6rm0TB+aMQoWfuXusKkr/umYkl+VVzJHqPW8M3makALQ+CJ2qpHpuyXUU/aCxI4f96Wo0Wv9UeT3IfeekhDdlWzaCdN+ovjFHqzSG2K4fxufWdgetURyuNtAOYBRJQH8AA"
+  },
+  "maratona-bracos": {
+    "src": "/photos/maratona-bracos.webp",
+    "width": 640,
+    "height": 853,
+    "blur": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JbACsEf/gNu0oSR0BdhZgAP7tcWKH61hj3vHXXQKvMItQVQ/4lXCXKd6/xcQZQKx0V8egVcPSPf0RwMC3infkw/oqaa0xT6vbzgx7n88DE/OyiY+f7WDrMJ6cwaEPMAIqAvfVbySeNW7uLf5crFJDED+wYW+7iq/Sky4SpiHbXIPPpxnuAAAA"
+  },
+  "maratona-chegada": {
+    "src": "/photos/maratona-chegada.webp",
+    "width": 640,
+    "height": 853,
+    "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JYgAD5Voul+0VCsgj8CK2IAD+tfNBoZLqfvPsWk4iUqxH83wYo2JFQT4aTPn6AGNcdPtMeSh6Z67je3CsaahpF3vP7JILswY/W7bzP0aLaXohrsYyhSXy2kaDCzuug4xiwpubwyIAzk4eFfdRYPEIxc+gAA=="
+  },
+  "corrida-esforco": {
+    "src": "/photos/corrida-esforco.webp",
+    "width": 640,
+    "height": 853,
+    "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JZgC7ABeik3zGAFNp0JzQAMscL4ZPlvBQQQ/dSFV9J3O0nE/flaKcCKe1RuuhXFJFjkxdbSuN6xFHe44l5uuuUlFtHcye7uByxHpzmGQ2f6siKpQ79Jz2k/UHULOBco6fA+5BTC/y0I5Y3ReZohZeQIPjJnqAAAA="
+  },
+  "corrida-alegria": {
+    "src": "/photos/corrida-alegria.webp",
+    "width": 640,
+    "height": 679,
+    "blur": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQAwCdASoQABEAPu1iqU2ppaOiMAgBMB2JQAAJVHkFOQx1LpI1LmAA/u/XR62lhyGOFSYFV02SZbncM6Y3mvfrJfnI1Z5ISh0AO6fYBZ1RMbEhGoa1fojpms3qDihLzsBktETbKQZ200MwAAA="
+  },
+  "corrida-superacao": {
+    "src": "/photos/corrida-superacao.webp",
+    "width": 640,
+    "height": 853,
+    "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JZAC7AB5fJqEbt3IMdhQA/I6acmEeDw0OEZfLInhy+aleocN7rr66b1Mvx5Ji8EAGCBNDBXoMcpvLN3lhlVGnGgey7m1IwFhBrv0QVq++y47zmMvgroRtfneUp4a2GK9nnzDjVonHdHE1YAVFwAAA"
+  },
+  "corrida-ritmo": {
+    "src": "/photos/corrida-ritmo.webp",
+    "width": 640,
+    "height": 853,
+    "blur": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JQBadMYJTBCE7Y/K9+hugAMsh5rsBzKFH+UK+Xxvf01Iy+CpsnkVfx54SDwkfRYRY5WJtwLM705jNEI2p7mzI069tirAWTVHPkzKWPRLmfC+as5qUr/KhTAEkJOcLAXCL0aqWFvNfSZy+h/XBJe4BsQ5jrhbJoCSF+Hsxt5AAAA=="
+  },
+  "corrida-celebracao": {
+    "src": "/photos/corrida-celebracao.webp",
+    "width": 640,
+    "height": 640,
+    "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABQAgCdASoQABAAA4BaJbACdAYrdWVKRvWbBWAA/uiuNozwR3OyhnLYeoZbsR/nw0kBn5xO7cUXH9IeH/bdX36LR3xkVB7Hu3QroNnxSvRZv7h7Kt6Q5itLxtMihE1t51cc8Jhvd1fJL6KRzNRs/8v+e7Msc25tNTTkWa8pAixZY7sD2TYw5JmXVTdb+nwD+AA="
+  },
+  "show-noite": {
+    "src": "/photos/show-noite.webp",
+    "width": 1800,
+    "height": 2701,
+    "blur": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoAlvw5KX/6sY8VnwAD+qLr8M9agEB93h+VcahUytufEaRcAOrLN/vHCILwfntNm6bNjxY1Ubcjc1Wq/n+HAcYNk9nLNPTFIcj2P9yjVOVwG+CxiNwrr9zy6kzDfaTe7gIGRfey3XshN9OWTtHQWCw7v3QdCgCkG3krAAA=="
+  },
+  "show-casal": {
+    "src": "/photos/show-casal.webp",
+    "width": 1800,
+    "height": 3209,
+    "blur": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAACwBACdASoQAB0APu1iqU2ppaQiMAgBMB2JbACsBAgOWqYuZr9T8hHs7D/Se1YAAP7R81GDk+a/ZWErjxQ0s7mbIktcnKDPeYVWLDfkEssXhSckD2E9Uii4gXHsoB8x1ZFukF+FChmwlrdeeydtpW38SzUlJ9+526y5LbTuJaP7QGzSyyow18O1wXCmKgKygA/zz9zPwG3Qqap6HhaZGNmvpVg9rjOzoKFr3c31qgd0kb+Q14eK0XRD9EIjMoUl0TV+rEvJluj2+9Qzys+1KU2tzK8i7uaX31DCJ6hYWS+84AAA"
+  },
+  "show-amigos": {
+    "src": "/photos/show-amigos.webp",
+    "width": 1800,
+    "height": 2701,
+    "blur": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAACQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbAC7MoGvqt0A2ZJrUHC3rVWrvoAA/tD5I1ls+WEFvvEMOLVXlCxAfSNBJSE3NJsS/BSRNcU26GI1o2TsVUZJo8uOOS4bN3LpawGhLy95kWDs1o+t+zn3UsOiJUuVjixL1igCfaWePE0rTAUnmucnhc/HZaeMCd+uKXfCIWwYoi7+JdrrQxJ4+B32D6Wa8PA+Uv2vsV7muUdXfY4AAA=="
+  },
+  "show-turma": {
+    "src": "/photos/show-turma.webp",
+    "width": 2200,
+    "height": 1234,
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAkAA4BaJbACsAEXXQmhRCGAAP7j4Mfc3JXll/JcT7VAM3uWbSSqavyOLVloNXmdSNVndzsmhtZR5n9k6NBLA4D5Xt8FQlWVTdtZ74a5tSwCgAA="
+  },
+  "bombeiro": {
+    "src": "/photos/bombeiro.webp",
+    "width": 640,
+    "height": 853,
+    "blur": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAABwBACdASoQABUAPu1iqU2ppaOiMAgBMB2JbACsAdwLe5Y1pk6ChCxVdqsmMAD+ZCM1kappQgfZxJk/rzsVyusKInkmoVJnmWaR/B0LWjNmrBcy6IJi+Wpek9rKwPJqxIEFvBWmUrsrcOtNZbOzZd9ARY8Gp1uej5vdr2Y6jn98F567uxKrzTVkQWqdhm7ffGMK9fbGhvJAckfRn9pTQh2IOiSX9/OcejnjjH8a2IvyAAAA"
+  },
+  "leandro": {
+    "src": "/photos/leandro.webp",
+    "width": 1080,
+    "height": 1080,
+    "blur": "data:image/webp;base64,UklGRvgAAABXRUJQVlA4WAoAAAAQAAAADwAADwAAQUxQSHcAAAABcFpt27K8uJOZwSqHHXSDv+MOC3DITMEMXj25RZpU16e83ztDRAhIEqMzxNIF4w4SqwF1WQuYm0VNAHGRBpwtIvMQ/7ReYEtsAJwabkUbvJWRsX+hFGK8UNWYsKDHFAQzKpmIBoKjAwfN84RQAMBH+mm7QuxSJQBWUDggWgAAAFACAJ0BKhAAEAADgFolAE6P4AMI18W5k7YYAAD+8M6Q1vHLerspIUQTJvIRj7sQlye4NHnTjYD6Fde36yWSMppfmBnAso6T5sWkAwcYDcAYnthk2S7DTgSAAA=="
+  },
+  "__logo": {
+    "src": "/brand/logo.webp",
+    "width": 770,
+    "height": 522,
+    "blur": ""
+  }
+}

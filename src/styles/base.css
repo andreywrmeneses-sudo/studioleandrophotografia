@@ -1,0 +1,248 @@
+/* ─────────────────────────────────────────────────────────────
+   Design system — Studio Leandro Photografia
+   Extraído do Instagram (@studioleandrophotografia · @lleandrofotos):
+   • areia e branco das praias de São Luís (ensaios em luz natural)
+   • o cobre do pôr do sol (destaque, como na referência da hero)
+   • o ciano da logo (#24D6FC) — assinatura da marca, usado com parcimônia
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --sand: #f4efe8;
+  --sand-2: #ebe4da;
+  --sand-3: #dfd5c8;
+  --paper: #fbf9f6;
+  --ink: #141210;
+  --ink-2: #2c2824;
+  --muted: #776f67;
+  --muted-2: #a39a90;
+  --line: rgba(20, 18, 16, 0.1);
+  --line-strong: rgba(20, 18, 16, 0.18);
+
+  --night: #0f0e0d;
+  --night-2: #1a1816;
+  --on-night: #f4efe8;
+  --on-night-muted: rgba(244, 239, 232, 0.62);
+  --line-night: rgba(255, 255, 255, 0.12);
+
+  /* luz de fim de tarde */
+  --sun-1: #e9a466;
+  --sun-2: #c4703a;
+  --sun-3: #8a4521;
+  --sun: linear-gradient(100deg, var(--sun-1) 0%, var(--sun-2) 52%, var(--sun-3) 100%);
+
+  /* a cor da logo */
+  --brand: #24d6fc;
+  --brand-ink: #0a86a6;
+
+  --wa: #25d366;
+
+  --font-display: var(--font-display-src), "Inter Tight", system-ui, sans-serif;
+  --font-body: var(--font-body-src), "Inter", system-ui, sans-serif;
+
+  --gutter: clamp(18px, 4.2vw, 64px);
+  --maxw: 1440px;
+  --radius-xl: clamp(22px, 2.6vw, 36px);
+  --radius: 22px;
+  --radius-sm: 14px;
+  --header-h: 84px;
+
+  --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --shadow-soft: 0 30px 60px -30px rgba(70, 45, 20, 0.28);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --header-h: 68px;
+    --radius: 18px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 90px;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--sand);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-ink);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Tipografia ─────────────────────────────────────────────── */
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+/* a palavra que "acende" com a luz do pôr do sol */
+.sunlit {
+  background: var(--sun);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* o itálico do Inter Tight sai do quadro: folga para não cortar */
+  padding-right: 0.06em;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  font-size: clamp(40px, 6.4vw, 104px);
+  text-wrap: balance;
+}
+
+.lead {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 50ch;
+  text-wrap: pretty;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 4px rgba(36, 214, 252, 0.16);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* SplitText: linhas mascaradas não cortam acentos nem descendentes */
+.split-line {
+  padding: 0.08em 0.04em 0.1em;
+  margin: -0.08em -0.04em -0.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
