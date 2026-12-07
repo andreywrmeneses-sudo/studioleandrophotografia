@@ -675,3 +675,41 @@
     --lens: min(70vw, 36svh);
   }
 }
+
+/* no computador o cabeçalho tem a faixa de informações em cima: mais folga */
+@media (min-width: 1101px) {
+  .hero__copy {
+    padding-top: calc(var(--header-h) + 64px);
+  }
+}
+
+/* notebooks com tela baixa: o título acompanha a altura, não só a largura */
+@media (min-width: 1101px) and (max-height: 860px) {
+  .hero__copy {
+    padding-top: calc(var(--header-h) + 52px);
+    padding-bottom: 130px;
+  }
+  .hero__title {
+    margin-top: 18px;
+    font-size: min(6.5vw, 10.5svh);
+  }
+  .hero__sub {
+    margin-top: 16px;
+  }
+  .hero__actions {
+    margin-top: 22px;
+  }
+  .hero__dock {
+    bottom: 18px;
+  }
+  .hero__dock-in {
+    padding: 8px;
+  }
+  .hero__dock li {
+    padding: 6px 10px;
+  }
+  .hero__dock-icon {
+    width: 38px;
+    height: 38px;
+  }
+}
