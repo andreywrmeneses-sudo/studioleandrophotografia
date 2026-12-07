@@ -109,9 +109,6 @@ export function Header() {
 
           <div className="hd__actions">
             <ThemeToggle />
-            <a className="btn btn--ink btn--sm hd__cta" href={whatsappUrl()} target="_blank" rel="noreferrer">
-              Agendar ensaio
-            </a>
             <button
               className="hd__burger"
               onClick={() => setOpen((v) => !v)}
