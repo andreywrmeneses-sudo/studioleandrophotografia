@@ -3,11 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 
 import { scrollToTarget } from "@/components/effects/SmoothScroll";
-import { ArrowRight, CameraIcon, HeartIcon, InstagramIcon, SparkIcon, SunIcon, WhatsappIcon } from "@/components/ui/Icons";
+import { ArrowRight, CameraIcon, HeartIcon, SparkIcon, SunIcon } from "@/components/ui/Icons";
 import { Photo } from "@/components/ui/Photo";
 import { SiteImage } from "@/components/ui/SiteImage";
 import type { SitePhoto } from "@/lib/site-photos";
-import { CONTACT, whatsappUrl } from "@/data/site";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { isFinePointer, prefersReducedMotion } from "@/lib/motion";
 
@@ -124,7 +123,6 @@ export function Hero({ slides = [] }: { slides?: SitePhoto[] }) {
         .fromTo(q(".hero__orb-in"), { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 1.6, stagger: 0.12 }, 0.4)
         .to(shot, { "--iris": 1, duration: 1.5, ease: "iris" }, 0.55)
         .fromTo(q(".hero__lens--glare"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2 }, 1.1)
-        .fromTo(q(".hero__social li"), { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.9, stagger: 0.06 }, 0.9)
         .fromTo(q(".hero__dock-in"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1.2 }, 0.9);
 
       /* ── rolagem: entramos na lente e a foto vira a cena seguinte ── */
@@ -142,7 +140,6 @@ export function Hero({ slides = [] }: { slides?: SitePhoto[] }) {
 
       tl.to(q(".hero__copy"), { y: -80, autoAlpha: 0, duration: 0.3 }, 0)
         .to(q(".hero__dock"), { y: 60, autoAlpha: 0, duration: 0.25 }, 0)
-        .to(q(".hero__social"), { autoAlpha: 0, duration: 0.2 }, 0)
         .to(q(".hero__orb--a"), { x: -120, y: -80, autoAlpha: 0, duration: 0.45 }, 0)
         .to(q(".hero__orb--b"), { x: 140, y: -120, autoAlpha: 0, duration: 0.45 }, 0)
         .to(q(".hero__orb--c"), { x: 160, y: 120, autoAlpha: 0, duration: 0.45 }, 0)
@@ -267,10 +264,6 @@ export function Hero({ slides = [] }: { slides?: SitePhoto[] }) {
         </div>
 
         <div className="hero__copy container">
-          <p className="hero__chip glass hero__fade">
-            <CameraIcon width={16} height={16} />
-            Studio · luz natural · São Luís – MA
-          </p>
           <h1 className="hero__title display">
             <span className="hero__line">
               <span>Capturamos</span>
@@ -288,32 +281,8 @@ export function Hero({ slides = [] }: { slides?: SitePhoto[] }) {
             <button className="btn btn--ink" onClick={() => scrollToTarget("#portfolio")}>
               Ver portfólio <ArrowRight width={18} height={18} />
             </button>
-            <a className="btn-ghost" href={whatsappUrl()} target="_blank" rel="noreferrer">
-              <span className="btn-ghost__icon glass">
-                <WhatsappIcon width={20} height={20} />
-              </span>
-              <span className="hero__ghost-label">Agendar pelo WhatsApp</span>
-            </a>
           </div>
         </div>
-
-        <ul className="hero__social" aria-label="Redes sociais">
-          <li>
-            <a href={CONTACT.instagram[0].url} target="_blank" rel="noreferrer" aria-label="Instagram do studio">
-              <InstagramIcon width={16} height={16} />
-            </a>
-          </li>
-          <li>
-            <a href={CONTACT.instagram[1].url} target="_blank" rel="noreferrer">
-              IG
-            </a>
-          </li>
-          <li>
-            <a href={whatsappUrl()} target="_blank" rel="noreferrer">
-              WA
-            </a>
-          </li>
-        </ul>
 
         <div className="hero__dock">
         <ul className="hero__dock-in glass" aria-label="Diferenciais">

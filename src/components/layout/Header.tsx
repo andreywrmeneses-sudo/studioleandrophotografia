@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { lockScroll, scrollToTarget } from "@/components/effects/SmoothScroll";
-import { ArrowUpRight, InstagramIcon, MailIcon, PinIcon, WhatsappIcon } from "@/components/ui/Icons";
+import { ArrowUpRight, InstagramIcon, WhatsappIcon } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
 import { Photo } from "@/components/ui/Photo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -94,23 +94,6 @@ export function Header() {
   return (
     <>
       <header className="hd" data-hidden={hidden && !open ? "" : undefined} data-scrolled={scrolled ? "" : undefined}>
-        {/* faixa de informações do site anterior (só no computador, some ao rolar) */}
-        <div className="hd__top" aria-label="Informações do studio">
-          <span>
-            <PinIcon width={14} height={14} /> São Luís · Maranhão
-          </span>
-          <span className="hd__top-mid">
-            Capturando momentos <i aria-hidden>✦</i> Contando histórias
-          </span>
-          <span className="hd__top-right">
-            <a href={whatsappUrl()} target="_blank" rel="noreferrer">
-              <WhatsappIcon width={14} height={14} /> {CONTACT.whatsappLabel}
-            </a>
-            <a href={`mailto:${CONTACT.email}`}>
-              <MailIcon width={14} height={14} /> {CONTACT.email}
-            </a>
-          </span>
-        </div>
         <div className="hd__bar">
           <a href="#inicio" className="hd__logo" onClick={go("#inicio")} aria-label="Studio Leandro Photografia — início">
             <Logo />
